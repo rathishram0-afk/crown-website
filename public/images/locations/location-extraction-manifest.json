@@ -1,0 +1,402 @@
+{
+  "total_slides": 89,
+  "counts": {
+    "close": 16,
+    "long": 17,
+    "short": 4
+  },
+  "locations": [
+    {
+      "id": "loc-08",
+      "slug": "anna-nagar",
+      "name": "Anna Nagar (Near Ayyappan Kovil Signal)",
+      "match_status": "EXISTING",
+      "address": "223, 2nd Avenue, Y Block, Anna Nagar, Chennai, Tamil Nadu 600040, India",
+      "gps_status": "Existing approximate pin preserved (13.0858, 80.2145)",
+      "images": [
+        {
+          "view_type": "long",
+          "source_slide": 1,
+          "source_media": "image1.jpeg",
+          "output_path": "/images/locations/anna-nagar/anna-nagar-long.webp"
+        },
+        {
+          "view_type": "short",
+          "source_slide": 2,
+          "source_media": "image2.jpeg",
+          "output_path": "/images/locations/anna-nagar/anna-nagar-short.webp"
+        }
+      ]
+    },
+    {
+      "id": "loc-10",
+      "slug": "kilambakkam-vandalur",
+      "name": "Kilambakkam (Exact Busstand Opp) — Towards Vandalur",
+      "match_status": "NEW",
+      "address": "Kilambakkam (Exact Busstand Opp), Towards Vandalur, Chennai",
+      "gps_status": "Approximate area coordinates (pending GPS verification)",
+      "images": [
+        {
+          "view_type": "close",
+          "source_slide": 3,
+          "source_media": "image3.jpeg",
+          "output_path": "/images/locations/kilambakkam-vandalur/kilambakkam-vandalur-close.webp"
+        },
+        {
+          "view_type": "short",
+          "source_slide": 4,
+          "source_media": "image4.jpeg",
+          "output_path": "/images/locations/kilambakkam-vandalur/kilambakkam-vandalur-short.webp"
+        },
+        {
+          "view_type": "long",
+          "source_slide": 5,
+          "source_media": "image5.jpeg",
+          "output_path": "/images/locations/kilambakkam-vandalur/kilambakkam-vandalur-long.webp"
+        }
+      ]
+    },
+    {
+      "id": "loc-11",
+      "slug": "kilambakkam-gudavanchery",
+      "name": "Kilambakkam (Exact Busstand Opp) — Towards Gudavanchery",
+      "match_status": "NEW",
+      "address": "Kilambakkam (Exact Busstand Opp), Towards Gudavanchery, Chennai",
+      "gps_status": "Approximate area coordinates (pending GPS verification)",
+      "images": [
+        {
+          "view_type": "close",
+          "source_slide": 8,
+          "source_media": "image8.jpeg",
+          "output_path": "/images/locations/kilambakkam-gudavanchery/kilambakkam-gudavanchery-close.webp"
+        },
+        {
+          "view_type": "short",
+          "source_slide": 9,
+          "source_media": "image9.jpeg",
+          "output_path": "/images/locations/kilambakkam-gudavanchery/kilambakkam-gudavanchery-short.webp"
+        },
+        {
+          "view_type": "long",
+          "source_slide": 10,
+          "source_media": "image10.jpeg",
+          "output_path": "/images/locations/kilambakkam-gudavanchery/kilambakkam-gudavanchery-long.webp"
+        }
+      ]
+    },
+    {
+      "id": "loc-06",
+      "slug": "camp-road",
+      "name": "Camp Road (Junction) — Towards Selaiyur",
+      "match_status": "EXISTING",
+      "address": "21, Agaram Main Road, Parashakti Nagar, East Tambaram, Tambaram, Tamil Nadu 600073",
+      "gps_status": "Existing approximate pin preserved (12.9165, 80.1355)",
+      "images": [
+        {
+          "view_type": "close",
+          "source_slide": 13,
+          "source_media": "image13.jpeg",
+          "output_path": "/images/locations/camp-road/camp-road-close.webp"
+        },
+        {
+          "view_type": "long",
+          "source_slide": 15,
+          "source_media": "image15.jpeg",
+          "output_path": "/images/locations/camp-road/camp-road-long.webp"
+        }
+      ]
+    },
+    {
+      "id": "loc-12",
+      "slug": "central-mint-road",
+      "name": "Central (Mint Road) — Towards Wall Tax Road",
+      "match_status": "NEW",
+      "address": "Central (Mint Road), Towards Wall Tax Road, Chennai",
+      "gps_status": "Approximate area coordinates (pending GPS verification)",
+      "images": [
+        {
+          "view_type": "close",
+          "source_slide": 19,
+          "source_media": "image19.jpeg",
+          "output_path": "/images/locations/central-mint-road/central-mint-road-close.webp"
+        },
+        {
+          "view_type": "long",
+          "source_slide": 21,
+          "source_media": "image21.jpeg",
+          "output_path": "/images/locations/central-mint-road/central-mint-road-long.webp"
+        }
+      ]
+    },
+    {
+      "id": "loc-13",
+      "slug": "medavakkam-tambaram",
+      "name": "Medavakkam (Opp Jeyachandran Tex) — Towards Tambaram",
+      "match_status": "NEW",
+      "address": "Opp Jeyachandran Tex, Medavakkam, Towards Tambaram, Chennai",
+      "gps_status": "Approximate area coordinates (pending GPS verification)",
+      "images": [
+        {
+          "view_type": "close",
+          "source_slide": 24,
+          "source_media": "image24.jpeg",
+          "output_path": "/images/locations/medavakkam-tambaram/medavakkam-tambaram-close.webp"
+        },
+        {
+          "view_type": "long",
+          "source_slide": 26,
+          "source_media": "image26.jpeg",
+          "output_path": "/images/locations/medavakkam-tambaram/medavakkam-tambaram-long.webp"
+        }
+      ]
+    },
+    {
+      "id": "loc-07",
+      "slug": "medavakkam-pallikaranai",
+      "name": "Medavakkam (Opp Jeyachandran Tex) — Towards Pallikaranai",
+      "match_status": "EXISTING",
+      "address": "Greater Chennai Corporation Limit, W5CW+CQ6, Jalladiampet, Medavakkam, Tamil Nadu 600100",
+      "gps_status": "Existing approximate pin preserved (12.9211, 80.197)",
+      "images": [
+        {
+          "view_type": "close",
+          "source_slide": 30,
+          "source_media": "image30.jpeg",
+          "output_path": "/images/locations/medavakkam-pallikaranai/medavakkam-pallikaranai-close.webp"
+        },
+        {
+          "view_type": "long",
+          "source_slide": 32,
+          "source_media": "image32.jpeg",
+          "output_path": "/images/locations/medavakkam-pallikaranai/medavakkam-pallikaranai-long.webp"
+        }
+      ]
+    },
+    {
+      "id": "loc-09",
+      "slug": "chengalpattu-bridge",
+      "name": "Chengalpattu Bridge",
+      "match_status": "EXISTING",
+      "address": "SH58, Chengalpattu Bridge, Anna Nagar, Chengalpattu, Tamil Nadu 603001",
+      "gps_status": "Existing approximate pin preserved (12.6922, 79.9765)",
+      "images": [
+        {
+          "view_type": "close",
+          "source_slide": 41,
+          "source_media": "image41.jpeg",
+          "output_path": "/images/locations/chengalpattu-bridge/chengalpattu-bridge-close.webp"
+        },
+        {
+          "view_type": "long",
+          "source_slide": 43,
+          "source_media": "image43.jpeg",
+          "output_path": "/images/locations/chengalpattu-bridge/chengalpattu-bridge-long.webp"
+        },
+        {
+          "view_type": "short",
+          "source_slide": 36,
+          "source_media": "image36.jpeg",
+          "output_path": "/images/locations/chengalpattu-bridge/chengalpattu-bridge-short.webp"
+        }
+      ]
+    },
+    {
+      "id": "loc-14",
+      "slug": "valasaravakkam-alapakkam",
+      "name": "Valasaravakkam (Alapakkam Road) — Towards Maduravoyal",
+      "match_status": "NEW",
+      "address": "Alapakkam Road, Valasaravakkam, Towards Maduravoyal, Chennai",
+      "gps_status": "Approximate area coordinates (pending GPS verification)",
+      "images": [
+        {
+          "view_type": "close",
+          "source_slide": 46,
+          "source_media": "image46.jpeg",
+          "output_path": "/images/locations/valasaravakkam-alapakkam/valasaravakkam-alapakkam-close.webp"
+        },
+        {
+          "view_type": "long",
+          "source_slide": 48,
+          "source_media": "image48.jpeg",
+          "output_path": "/images/locations/valasaravakkam-alapakkam/valasaravakkam-alapakkam-long.webp"
+        }
+      ]
+    },
+    {
+      "id": "loc-15",
+      "slug": "kiskintha-road",
+      "name": "Kiskintha Road — Towards Tambaram",
+      "match_status": "NEW",
+      "address": "Kiskintha Road, Towards Tambaram, Chennai",
+      "gps_status": "Approximate area coordinates (pending GPS verification)",
+      "images": [
+        {
+          "view_type": "close",
+          "source_slide": 51,
+          "source_media": "image51.jpeg",
+          "output_path": "/images/locations/kiskintha-road/kiskintha-road-close.webp"
+        },
+        {
+          "view_type": "long",
+          "source_slide": 53,
+          "source_media": "image53.jpeg",
+          "output_path": "/images/locations/kiskintha-road/kiskintha-road-long.webp"
+        }
+      ]
+    },
+    {
+      "id": "loc-02",
+      "slug": "mambakkam-vandalur",
+      "name": "Mambakkam Junction — Towards Vandalur",
+      "match_status": "EXISTING",
+      "address": "Lakshmi Complex, 6/1059, Kelambakkam–Vandalur Road, beside Union Bank of India, Mambakkam, Chennai, Tamil Nadu 600127",
+      "gps_status": "Existing approximate pin preserved (12.8415, 80.1582)",
+      "images": [
+        {
+          "view_type": "close",
+          "source_slide": 55,
+          "source_media": "image55.jpeg",
+          "output_path": "/images/locations/mambakkam-vandalur/mambakkam-vandalur-close.webp"
+        },
+        {
+          "view_type": "long",
+          "source_slide": 57,
+          "source_media": "image57.jpeg",
+          "output_path": "/images/locations/mambakkam-vandalur/mambakkam-vandalur-long.webp"
+        }
+      ]
+    },
+    {
+      "id": "loc-16",
+      "slug": "medavakkam-ponmar-road",
+      "name": "Medavakkam Ponmar Road — Towards Mambakkam Junction",
+      "match_status": "NEW",
+      "address": "Medavakkam Ponmar Road, Towards Mambakkam Junction, Chennai",
+      "gps_status": "Approximate area coordinates (pending GPS verification)",
+      "images": [
+        {
+          "view_type": "close",
+          "source_slide": 60,
+          "source_media": "image60.jpeg",
+          "output_path": "/images/locations/medavakkam-ponmar-road/medavakkam-ponmar-road-close.webp"
+        },
+        {
+          "view_type": "long",
+          "source_slide": 62,
+          "source_media": "image62.jpeg",
+          "output_path": "/images/locations/medavakkam-ponmar-road/medavakkam-ponmar-road-long.webp"
+        }
+      ]
+    },
+    {
+      "id": "loc-01",
+      "slug": "mambakkam-kolathur",
+      "name": "Mambakkam Junction — Towards Kolathur",
+      "match_status": "EXISTING",
+      "address": "Mathaji Jewellery & E Pawn Broker, Mambakkam, Tamil Nadu 600127",
+      "gps_status": "Existing approximate pin preserved (12.8396, 80.1558)",
+      "images": [
+        {
+          "view_type": "close",
+          "source_slide": 65,
+          "source_media": "image65.jpeg",
+          "output_path": "/images/locations/mambakkam-kolathur/mambakkam-kolathur-close.webp"
+        },
+        {
+          "view_type": "long",
+          "source_slide": 67,
+          "source_media": "image67.jpeg",
+          "output_path": "/images/locations/mambakkam-kolathur/mambakkam-kolathur-long.webp"
+        }
+      ]
+    },
+    {
+      "id": "loc-17",
+      "slug": "kolathu-road",
+      "name": "Kolathu Road — Towards Mambakkam Junction",
+      "match_status": "NEW",
+      "address": "Kolathu Road, Towards Mambakkam Junction, Chennai",
+      "gps_status": "Approximate area coordinates (pending GPS verification)",
+      "images": [
+        {
+          "view_type": "close",
+          "source_slide": 70,
+          "source_media": "image70.jpeg",
+          "output_path": "/images/locations/kolathu-road/kolathu-road-close.webp"
+        },
+        {
+          "view_type": "long",
+          "source_slide": 72,
+          "source_media": "image72.jpeg",
+          "output_path": "/images/locations/kolathu-road/kolathu-road-long.webp"
+        }
+      ]
+    },
+    {
+      "id": "loc-03",
+      "slug": "kalavakkam-25x25",
+      "name": "Thiruporur (Kalavakkam) — 25×25",
+      "match_status": "EXISTING",
+      "address": "3, OMR, Kalavakkam, Thiruporur, Chennai, Tamil Nadu 603110",
+      "gps_status": "Existing approximate pin preserved (12.7568, 80.2035)",
+      "images": [
+        {
+          "view_type": "close",
+          "source_slide": 75,
+          "source_media": "image75.jpeg",
+          "output_path": "/images/locations/kalavakkam-25x25/kalavakkam-25x25-close.webp"
+        },
+        {
+          "view_type": "long",
+          "source_slide": 77,
+          "source_media": "image77.jpeg",
+          "output_path": "/images/locations/kalavakkam-25x25/kalavakkam-25x25-long.webp"
+        }
+      ]
+    },
+    {
+      "id": "loc-05",
+      "slug": "kalavakkam-30x25",
+      "name": "Thiruporur (Kalavakkam) — 30×25",
+      "match_status": "EXISTING",
+      "address": "Ground Floor, No. 257/2, OMR Main Road, Kalavakkam, Thiruporur, Tamil Nadu 603110",
+      "gps_status": "Existing approximate pin preserved (12.7615, 80.2061)",
+      "images": [
+        {
+          "view_type": "close",
+          "source_slide": 80,
+          "source_media": "image80.jpeg",
+          "output_path": "/images/locations/kalavakkam-30x25/kalavakkam-30x25-close.webp"
+        },
+        {
+          "view_type": "long",
+          "source_slide": 82,
+          "source_media": "image82.jpeg",
+          "output_path": "/images/locations/kalavakkam-30x25/kalavakkam-30x25-long.webp"
+        }
+      ]
+    },
+    {
+      "id": "loc-04",
+      "slug": "kalavakkam-pushpadruma",
+      "name": "Kalavakkam (Near Pushpadruma Apart) — 18×25",
+      "match_status": "EXISTING",
+      "address": "No. 26, Rajiv Gandhi Salai, Kalavakkam, Tamil Nadu 603110",
+      "gps_status": "Existing approximate pin preserved (12.7592, 80.2048)",
+      "images": [
+        {
+          "view_type": "close",
+          "source_slide": 85,
+          "source_media": "image85.jpeg",
+          "output_path": "/images/locations/kalavakkam-pushpadruma/kalavakkam-pushpadruma-close.webp"
+        },
+        {
+          "view_type": "long",
+          "source_slide": 87,
+          "source_media": "image87.jpeg",
+          "output_path": "/images/locations/kalavakkam-pushpadruma/kalavakkam-pushpadruma-long.webp"
+        }
+      ]
+    }
+  ]
+}
