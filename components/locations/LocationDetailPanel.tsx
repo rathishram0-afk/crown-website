@@ -15,7 +15,10 @@ import {
 } from "lucide-react";
 import { InventoryLocation } from "@/lib/data/locations";
 import { preloadImage } from "@/lib/utils/preloadImage";
-import { getLocationDisplay } from "@/lib/utils/locationDisplay";
+import {
+  getLocationDisplay,
+  getLocationQuoteHref,
+} from "@/lib/utils/locationDisplay";
 
 interface LocationDetailPanelProps {
   location: InventoryLocation;
@@ -114,7 +117,7 @@ export function LocationDetailPanel({
               <Image
                 key={currentSrc}
                 src={currentSrc}
-                alt={`${location.name} photo ${photoIndex + 1}`}
+                alt={`${getLocationDisplay(location).title} photo ${photoIndex + 1}`}
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 420px"
@@ -154,7 +157,7 @@ export function LocationDetailPanel({
                 <ImageIcon className="w-5 h-5" />
               </div>
               <span className="font-display font-bold text-sm text-white/95">
-                {location.name}
+                {getLocationDisplay(location).title}
               </span>
               <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D6B46E] mt-1">
                 Photo Coming Soon
@@ -215,7 +218,7 @@ export function LocationDetailPanel({
                 >
                   <Image
                     src={p}
-                    alt={`${location.name} thumbnail ${idx + 1}`}
+                    alt={`${getLocationDisplay(location).title} thumbnail ${idx + 1}`}
                     fill
                     sizes="64px"
                     className="object-cover"
@@ -348,7 +351,7 @@ export function LocationDetailPanel({
 
           <div className="flex flex-wrap gap-2.5 pt-1">
             <Link
-              href={`/quote?location=${encodeURIComponent(location.name)}`}
+              href={getLocationQuoteHref(location)}
               className="flex-1 inline-flex items-center justify-center gap-1.5 glossy-gold-btn px-4 py-3 rounded-full text-xs sm:text-sm font-bold"
             >
               Enquire Now
@@ -362,6 +365,13 @@ export function LocationDetailPanel({
               <Navigation className="w-3.5 h-3.5" />
               View on Map
             </button>
+            <Link
+              href={`/locations/${location.slug}`}
+              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full bg-[#541C2D] text-white hover:bg-[#3B1421] text-xs sm:text-sm font-bold transition-colors"
+            >
+              View Full Details
+              <Maximize2 className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </div>
       </div>
@@ -384,7 +394,7 @@ export function LocationDetailPanel({
           <div className="relative w-full max-w-4xl aspect-[16/10]">
             <Image
               src={currentSrc}
-              alt={`${location.name} full view`}
+              alt={`${getLocationDisplay(location).title} full view`}
               fill
               className="object-contain"
             />

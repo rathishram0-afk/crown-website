@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -28,9 +29,12 @@ export function Header() {
     <header className="sticky top-0 z-40 glossy-nav">
       <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-4 px-5 sm:px-8 lg:px-14 py-3.5">
         <Link href="/" className="flex items-center gap-3 sm:gap-3.5 group shrink-0">
-          <img
-            src="/images/brand/crownedia-crown.png?v=3"
+          <Image
+            src="/images/brand/crownedia-crown.png"
             alt="CROWNEDIA Crown"
+            width={66}
+            height={52}
+            priority
             className="block w-12 h-10 sm:w-[58px] sm:h-[46px] lg:w-[66px] lg:h-[52px] object-contain object-center shrink-0"
           />
           <div className="flex flex-col">

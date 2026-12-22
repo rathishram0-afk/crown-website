@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { DEMO_SERVICES } from "@/lib/data/demo-data";
 import { CONFIRMED_LOCATIONS, LOCATION_FILTER_AREAS } from "@/lib/data/locations";
+import { getLocationDisplay } from "@/lib/utils/locationDisplay";
 
 const STATS = [
   { v: "18", l: "Prime Sites Across Chennai" },
@@ -147,21 +148,23 @@ export function StatsAndLocations() {
           {filteredSites.map((s) => (
             <Link
               key={s.id}
-              href="/locations"
+              href={`/locations/${s.slug}`}
+              aria-label={`View details: ${getLocationDisplay(s).title}, ${s.area}`}
               className="home-loc-card glass-card rounded-2xl overflow-hidden flex flex-col hover:-translate-y-1.5 transition-all duration-200 group"
             >
               <div className="relative h-48 w-full bg-[#281018]">
                 <Image
                   src={s.photos[0] || "/images/placeholders/hoarding.svg"}
-                  alt={s.name}
+                  alt={`${getLocationDisplay(s).title} hoarding`}
                   fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
               <div className="p-5 flex flex-col gap-2">
                 <div className="flex justify-between items-center gap-2">
                   <span className="font-display font-bold text-lg text-[#241A1E]">
-                    {s.name}
+                    {getLocationDisplay(s).title}
                   </span>
                   <span className="text-xs font-bold px-3 py-1 rounded-full shrink-0 bg-[#D6B46E] text-[#241A1E]">
                     {s.dimensions}

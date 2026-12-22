@@ -7,13 +7,21 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, AlertCircle, Send } from "lucide-react";
 import { DEMO_SERVICES } from "@/lib/data/demo-data";
 import { CONFIRMED_LOCATIONS } from "@/lib/data/locations";
+import { getLocationLabel } from "@/lib/utils/locationDisplay";
 import { enquirySchema, EnquiryFormValues } from "@/lib/validations/enquiry";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 
 function QuoteFormInner() {
   const searchParams = useSearchParams();
   const initialService = searchParams.get("service");
-  const initialLocation = searchParams.get("location");
+  // ?location= carries a site slug (or an existing label); resolve it to the public label.
+  const locationParam = searchParams.get("location");
+  const initialSite = locationParam
+    ? CONFIRMED_LOCATIONS.find(
+        (l) => l.slug === locationParam || getLocationLabel(l) === locationParam
+      )
+    : undefined;
+  const initialLocation = initialSite ? getLocationLabel(initialSite) : null;
 
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -230,19 +238,20 @@ function QuoteFormInner() {
         </label>
         <div className="flex flex-wrap gap-2">
           {CONFIRMED_LOCATIONS.map((loc) => {
-            const active = selectedLocations.includes(loc.name);
+            const label = getLocationLabel(loc);
+            const active = selectedLocations.includes(label);
             return (
               <button
                 key={loc.id}
                 type="button"
-                onClick={() => toggleItem("preferred_locations", loc.name)}
+                onClick={() => toggleItem("preferred_locations", label)}
                 className={`px-3.5 py-2 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
                   active
                     ? "bg-[#2A1A12] text-[#FFFDF8] border-[#2A1A12]"
                     : "bg-white/60 text-[#2A1A12] border-[#2A1A12]/15 hover:border-[#2A1A12]"
                 }`}
               >
-                {loc.name} ({loc.area})
+                {label}
               </button>
             );
           })}

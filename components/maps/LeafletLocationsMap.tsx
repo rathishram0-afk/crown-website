@@ -22,6 +22,8 @@ interface LeafletLocationsMapProps {
   onSelectLocation: (loc: InventoryLocation) => void;
   focusTrigger?: number;
   heightClass?: string;
+  fitMaxZoom?: number;
+  showResetButton?: boolean;
 }
 
 export function LeafletLocationsMap({
@@ -30,6 +32,8 @@ export function LeafletLocationsMap({
   onSelectLocation,
   focusTrigger,
   heightClass,
+  fitMaxZoom,
+  showResetButton,
 }: LeafletLocationsMapProps) {
   return (
     <LeafletMapInner
@@ -38,6 +42,8 @@ export function LeafletLocationsMap({
       onSelectLocation={onSelectLocation}
       focusTrigger={focusTrigger}
       heightClass={heightClass}
+      fitMaxZoom={fitMaxZoom}
+      showResetButton={showResetButton}
     />
   );
 }

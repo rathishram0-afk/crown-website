@@ -13,6 +13,10 @@ interface LeafletMapInnerProps {
   onSelectLocation: (loc: InventoryLocation) => void;
   focusTrigger?: number;
   heightClass?: string;
+  /** Max zoom used when fitting markers into view (raise it for single-site maps). */
+  fitMaxZoom?: number;
+  /** Show the "All Sites" reset button. */
+  showResetButton?: boolean;
 }
 
 const CHENNAI_CENTER: [number, number] = [12.92, 80.16];
@@ -35,10 +39,12 @@ function MapController({
   locations,
   selectedId,
   focusTrigger,
+  fitMaxZoom,
 }: {
   locations: InventoryLocation[];
   selectedId: string | null;
   focusTrigger?: number;
+  fitMaxZoom: number;
 }) {
   const map = useMap();
   const hasFittedRef = React.useRef(false);
@@ -62,7 +68,7 @@ function MapController({
       const bounds = L.latLngBounds(
         valid.map((l) => [l.latitude, l.longitude] as [number, number])
       );
-      map.fitBounds(bounds, { padding: [36, 36], maxZoom: 11 });
+      map.fitBounds(bounds, { padding: [36, 36], maxZoom: fitMaxZoom });
       hasFittedRef.current = true;
     };
 
@@ -75,7 +81,7 @@ function MapController({
       clearTimeout(timer);
       ro.disconnect();
     };
-  }, [locations, map]);
+  }, [locations, map, fitMaxZoom]);
 
   // Only pan/zoom when the user explicitly clicks "View on Map"
   useEffect(() => {
@@ -200,6 +206,8 @@ export default function LeafletMapInner({
   onSelectLocation,
   focusTrigger,
   heightClass = "h-[420px] sm:h-[520px] lg:h-[calc(100vh-190px)]",
+  fitMaxZoom = 11,
+  showResetButton = true,
 }: LeafletMapInnerProps) {
   const [zoom, setZoom] = useState(10);
 
@@ -233,8 +241,9 @@ export default function LeafletMapInner({
           locations={locations}
           selectedId={selectedId}
           focusTrigger={focusTrigger}
+          fitMaxZoom={fitMaxZoom}
         />
-        <ResetBoundsButton locations={locations} />
+        {showResetButton && <ResetBoundsButton locations={locations} />}
 
         {displayMarkers.map(({ loc, lat, lng, separated }) => {
           const isSelected = loc.id === selectedId;

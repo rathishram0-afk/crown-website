@@ -167,3 +167,15 @@ body {
   max-width: none !important;
   max-height: none !important;
 }
+
+/* Keep the footer clear of the fixed mobile CTA bar on pages that render one (e.g. /locations/[slug]). */
+@media (max-width: 639px) {
+  body:has([data-sticky-cta]) {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Returning visitors: hide the homepage intro overlay before first paint (see lib/utils/intro.ts). */
+html[data-intro-seen] [data-intro-loader] {
+  display: none;
+}

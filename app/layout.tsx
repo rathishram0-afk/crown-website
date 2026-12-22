@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CrownediaLoader } from "@/components/layout/CrownediaLoader";
 import { CrownediaStarfield } from "@/components/ui/CrownediaStarfield";
+import { INTRO_SEEN_SCRIPT } from "@/lib/utils/intro";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -52,7 +53,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${dmSans.variable}`}>
+    // suppressHydrationWarning: INTRO_SEEN_SCRIPT may add data-intro-seen to <html> before hydration.
+    <html
+      lang="en"
+      className={`${playfair.variable} ${dmSans.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SEEN_SCRIPT }} />
+      </head>
       <body className="min-h-screen flex flex-col bg-[#F8F5F0] text-[#241A1E] antialiased">
         <CrownediaLoader />
         <CrownediaStarfield

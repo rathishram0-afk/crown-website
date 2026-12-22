@@ -39,9 +39,11 @@ export default function LocationsPage() {
       if (areaFilter !== "All Locations" && loc.filterArea !== areaFilter) {
         return false;
       }
+      const disp = getLocationDisplay(loc);
       if (
         q &&
-        !loc.name.toLowerCase().includes(q) &&
+        !disp.title.toLowerCase().includes(q) &&
+        !disp.subtitle.toLowerCase().includes(q) &&
         !loc.area.toLowerCase().includes(q) &&
         !loc.locationDetail.toLowerCase().includes(q) &&
         !loc.address.toLowerCase().includes(q)
@@ -254,7 +256,7 @@ export default function LocationsPage() {
                 <div className="relative w-16 h-14 rounded-xl overflow-hidden shrink-0 bg-[#281018]">
                   <Image
                     src={loc.photos[0]}
-                    alt={loc.name}
+                    alt={getLocationDisplay(loc).title}
                     fill
                     sizes="64px"
                     className="object-cover"

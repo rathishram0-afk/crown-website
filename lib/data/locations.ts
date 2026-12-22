@@ -53,8 +53,8 @@ export const LOCATION_FILTER_AREAS = [
 export const CONFIRMED_LOCATIONS: InventoryLocation[] = [
   {
     id: "loc-01",
-    slug: "mathaji-jewellery-mambakkam",
-    name: "Mathaji Jewellery & E Pawn Broker",
+    slug: "mambakkam-junction-towards-kolathur",
+    name: "Mambakkam Junction",
     area: "Mambakkam",
     filterArea: "Mambakkam",
     locationDetail: "Mambakkam — Double Side",
@@ -82,8 +82,8 @@ export const CONFIRMED_LOCATIONS: InventoryLocation[] = [
   },
   {
     id: "loc-02",
-    slug: "anu-tiles-mambakkam",
-    name: "Anu Tiles and Sanitaryware",
+    slug: "mambakkam-junction-towards-vandalur",
+    name: "Mambakkam Junction",
     area: "Mambakkam",
     filterArea: "Mambakkam",
     locationDetail: "Mambakkam — Near Bank",
@@ -109,8 +109,8 @@ export const CONFIRMED_LOCATIONS: InventoryLocation[] = [
   },
   {
     id: "loc-03",
-    slug: "yantra-kalavakkam",
-    name: "Yantra — House of Spirituality",
+    slug: "kalavakkam-thiruporur-25x25",
+    name: "Thiruporur (Kalavakkam)",
     area: "Kalavakkam",
     filterArea: "Kalavakkam",
     locationDetail: "Kalavakkam — Wall (Mechanic)",
@@ -136,8 +136,8 @@ export const CONFIRMED_LOCATIONS: InventoryLocation[] = [
   },
   {
     id: "loc-04",
-    slug: "doso-fitness-kalavakkam",
-    name: "Doso Fitness Equipment Store",
+    slug: "kalavakkam-pushpadruma-18x25",
+    name: "Kalavakkam (Near Pushpadruma Apart)",
     area: "Kalavakkam",
     filterArea: "Kalavakkam",
     locationDetail: "Kalavakkam — Tea Kadai",
@@ -163,8 +163,8 @@ export const CONFIRMED_LOCATIONS: InventoryLocation[] = [
   },
   {
     id: "loc-05",
-    slug: "voltrain-kalavakkam",
-    name: "Voltrain Smart E-bikes (SMARTEDGETEQ PVT LTD)",
+    slug: "kalavakkam-thiruporur-30x25",
+    name: "Thiruporur (Kalavakkam)",
     area: "Kalavakkam",
     filterArea: "Kalavakkam",
     locationDetail: "Kalavakkam — Tower",
