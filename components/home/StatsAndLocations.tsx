@@ -35,7 +35,7 @@ export function StatsAndLocations() {
               <span className="font-display font-bold text-3xl sm:text-4xl text-[#541C2D]">
                 {st.v}
               </span>
-              <span className="text-xs sm:text-sm font-medium text-[#9C7880]">
+              <span className="text-xs sm:text-sm font-medium text-[#6E4E56]">
                 {st.l}
               </span>
             </div>
@@ -46,13 +46,13 @@ export function StatsAndLocations() {
       {/* Outdoor Advertising Solutions (4-Column Glossy Cards) */}
       <section className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 pt-20 pb-12 space-y-10">
         <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#B9955B]">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#7A5C2E]">
             Our Services
           </span>
           <h2 className="font-display font-bold text-3xl sm:text-5xl text-[#241A1E]">
             Outdoor Advertising Solutions
           </h2>
-          <p className="text-sm sm:text-base text-[#9C7880]">
+          <p className="text-sm sm:text-base text-[#6E4E56]">
             A complete range of outdoor branding and advertising services to
             amplify your brand across Chennai.
           </p>
@@ -68,7 +68,7 @@ export function StatsAndLocations() {
               <div className="relative h-44 w-full bg-[#281018]">
                 <Image
                   src={srv.main_image}
-                  alt={srv.title}
+                  alt={`${srv.title} example`}
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
@@ -103,7 +103,7 @@ export function StatsAndLocations() {
       >
         <div className="flex flex-wrap justify-between items-end gap-4">
           <div>
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#B9955B]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#7A5C2E]">
               Chennai Inventory
             </span>
             <h2 className="font-display font-bold text-3xl sm:text-5xl text-[#241A1E] mt-1">
@@ -115,7 +115,7 @@ export function StatsAndLocations() {
           </div>
           <Link
             href="/locations"
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#541C2D] hover:text-[#B9955B] transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[#541C2D] hover:text-[#7A5C2E] transition-colors"
           >
             Open interactive map
             <ArrowRight className="w-4 h-4" />
@@ -149,7 +149,6 @@ export function StatsAndLocations() {
             <Link
               key={s.id}
               href={`/locations/${s.slug}`}
-              aria-label={`View details: ${getLocationDisplay(s).title}, ${s.area}`}
               className="home-loc-card glass-card rounded-2xl overflow-hidden flex flex-col hover:-translate-y-1.5 transition-all duration-200 group"
             >
               <div className="relative h-48 w-full bg-[#281018]">
@@ -170,7 +169,7 @@ export function StatsAndLocations() {
                     {s.dimensions}
                   </span>
                 </div>
-                <span className="text-xs sm:text-sm text-[#9C7880] flex items-center gap-1.5">
+                <span className="text-xs sm:text-sm text-[#6E4E56] flex items-center gap-1.5">
                   <MapPin className="w-3.5 h-3.5 text-[#541C2D] shrink-0" />
                   {s.locationDetail} · {s.area}
                 </span>

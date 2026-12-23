@@ -98,7 +98,7 @@ export function FormatShowcase() {
   return (
     <>
       {/* Tilted Gold Marquee */}
-      <div className="bg-gradient-to-r from-[#C8922C] via-[#E9C46E] to-[#C8922C] text-[#2A1A12] py-5 -rotate-[1.5deg] -mx-5 overflow-hidden shadow-sm">
+      <div className="bg-gradient-to-r from-[#B9955B] via-[#D6B46E] to-[#B9955B] text-[#241A1E] py-5 -rotate-[1.5deg] -mx-5 overflow-hidden shadow-sm">
         <div className="flex w-max whitespace-nowrap animate-marquee">
           {marqueeList.map((w, i) => (
             <span
@@ -118,20 +118,20 @@ export function FormatShowcase() {
         className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 pt-28 pb-24 flex flex-col gap-12"
       >
         <div className="flex flex-wrap justify-between items-end gap-6">
-          <h2 className="font-display font-extrabold text-[clamp(36px,5vw,72px)] leading-[0.92] tracking-[-0.03em] uppercase text-[#2A1A12]">
+          <h2 className="font-display font-extrabold text-[clamp(36px,5vw,72px)] leading-[0.92] tracking-[-0.03em] uppercase text-[#241A1E]">
             Pick your{" "}
-            <span className="font-serif-accent italic font-normal normal-case text-[#A7741C]">
+            <span className="font-serif-accent italic font-normal normal-case text-[#541C2D]">
               stage.
             </span>
           </h2>
           <div className="flex flex-col gap-3 max-w-[380px]">
-            <p className="text-base sm:text-lg text-[#7A6352]">
+            <p className="text-base sm:text-lg text-[#6E4E56]">
               Four core ways to own the street. Choose one to see sizes and what
               it&apos;s best for.
             </p>
             <Link
               href="/services"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#A7741C] hover:text-[#2A1A12] transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#7A5C2E] hover:text-[#241A1E] transition-colors"
             >
               View all 7 advertising services
               <ArrowRight className="w-4 h-4" />
@@ -163,25 +163,25 @@ export function FormatShowcase() {
                   <span
                     className={`w-14 h-14 rounded-2xl flex items-center justify-center font-display font-black text-lg transition-all ${
                       on
-                        ? "bg-gradient-to-br from-[#E9C46E] to-[#C8922C] text-[#2A1A12]"
-                        : "bg-[#D4A23A]/15 text-[#A7741C]"
+                        ? "bg-gradient-to-br from-[#D6B46E] to-[#B9955B] text-[#241A1E]"
+                        : "bg-[#B9955B]/15 text-[#7A5C2E]"
                     }`}
                   >
                     {f.n}
                   </span>
                   <span className="flex flex-col gap-1">
-                    <span className="font-display font-extrabold text-xl sm:text-2xl uppercase tracking-[-0.01em] text-[#2A1A12]">
+                    <span className="font-display font-extrabold text-xl sm:text-2xl uppercase tracking-[-0.01em] text-[#241A1E]">
                       {f.t}
                     </span>
-                    <span className="text-sm text-[#7A6352]">{f.short}</span>
+                    <span className="text-sm text-[#6E4E56]">{f.short}</span>
                   </span>
                   <ArrowRight
-                    className={`w-5 h-5 text-[#A7741C] transition-transform ${
+                    className={`w-5 h-5 text-[#7A5C2E] transition-transform ${
                       on ? "translate-x-1" : ""
                     }`}
                   />
                   <span
-                    className="absolute left-0 bottom-0 h-[3px] bg-gradient-to-r from-[#C8922C] to-[#E9C46E] transition-all duration-100"
+                    className="absolute left-0 bottom-0 h-[3px] bg-gradient-to-r from-[#B9955B] to-[#D6B46E] transition-all duration-100"
                     style={{ width: on ? `${Math.round(fp * 100)}%` : "0%" }}
                   />
                 </button>
@@ -205,7 +205,7 @@ export function FormatShowcase() {
                 >
                   <Image
                     src={f.image}
-                    alt={f.t}
+                    alt={`${f.t} example`}
                     fill
                     className="object-cover"
                   />
@@ -213,7 +213,7 @@ export function FormatShowcase() {
               );
             })}
 
-            <div className="absolute top-5 left-5 pointer-events-none px-4 py-2 rounded-full text-xs font-bold tracking-[0.1em] text-[#2A1A12] glass-card">
+            <div className="absolute top-5 left-5 pointer-events-none px-4 py-2 rounded-full text-xs font-bold tracking-[0.1em] text-[#241A1E] glass-card">
               {cur.n} / 04 · {cur.t}
             </div>
           </div>

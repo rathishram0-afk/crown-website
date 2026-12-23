@@ -122,8 +122,8 @@ function ResetBoundsButton({ locations }: { locations: InventoryLocation[] }) {
     <button
       type="button"
       onClick={handleReset}
-      aria-label="Reset map to all locations"
-      className="absolute top-3 right-3 z-[400] inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FFFDF8]/95 border border-[#B9955B]/40 text-[#541C2D] text-xs font-bold shadow-md hover:bg-[#541C2D] hover:text-white transition-colors cursor-pointer"
+      aria-label="All Sites: reset map to show every location"
+      className="absolute top-3 right-3 z-[400] inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FFFFFF]/95 border border-[#B9955B]/40 text-[#541C2D] text-xs font-bold shadow-md hover:bg-[#541C2D] hover:text-white transition-colors cursor-pointer"
     >
       <RotateCcw className="w-3.5 h-3.5" />
       All Sites

@@ -1,7 +1,7 @@
 # CROWNEDIA — Homepage (`docs/home.md`)
 
-- **Route:** `/` ([app/page.tsx](file:///C:/Users/rathi/Downloads/CROWNEDIA-WEBSITE/app/page.tsx))
-- **Layout:** [app/layout.tsx](file:///C:/Users/rathi/Downloads/CROWNEDIA-WEBSITE/app/layout.tsx) wraps the site with `Header`, `CrownediaLoader`, and `Footer`.
+- **Route:** `/` (`app/page.tsx`)
+- **Layout:** `app/layout.tsx` wraps the site with `Header`, `CrownediaLoader`, and `Footer`.
 
 ## Section Order
 1. **HeroSection** (`components/home/HeroSection.tsx`)
@@ -16,7 +16,7 @@
 4. **StatsAndLocations** (`components/home/StatsAndLocations.tsx`)
    - Stats strip (`18 Prime Sites Across Chennai`, `7 Advertising Formats`, `10+ Years in Outdoor Media`, `24/7 Brand Visibility`).
    - 4-column featured **Outdoor Advertising Solutions** service cards (`View All Services` → `/services`).
-   - Interactive area-filtered **Find a hoarding near you.** grid of all 18 confirmed sites linking to `/locations`.
+   - Interactive area-filtered **Find a hoarding near you.** grid of all 18 confirmed sites; each card links to its own detail page (`/locations/[slug]`).
 5. **ProcessAndCta** (`components/home/ProcessAndCta.tsx`)
    - Embeds `AboutSection` (`components/home/AboutSection.tsx`) with slow `1.85s` fixed-position `clip-path` image reveal.
    - **Brief to billboard.** 4-step process grid.
@@ -25,4 +25,4 @@
 ## Navigation & Footer
 - **Header** (`components/layout/Header.tsx`): Sticky glossy Royal Burgundy navbar with transparent standalone golden crown (`/images/brand/crownedia-crown.png?v=3`, source `crownedia-crown.jpeg` preserved), `CROWNEDIA` wordmark, `OUTDOOR ADVERTISING & MEDIA` subtitle, 7 desktop links, mobile drawer.
 - **Footer** (`components/layout/Footer.tsx`): 4-column layout using centralized `SITE_CONTACT` (`tel:+917845399140`, `mailto:crownindia@gmail.com`, `https://crownedia.com/`). Office address hidden while empty.
-- **Loading Intro** (`components/layout/CrownediaLoader.tsx`): Plays `/videos/Create_website_loading_animation_d986ad9d_1080p-transparent.webm` (`6.74 MB`) at `1.08x` over `#541C2D` with smooth opacity fade-out and `12s` safety fallback.
+- **Loading Intro** (`components/layout/CrownediaLoader.tsx`): On the homepage only, plays `/videos/Create_website_loading_animation_d986ad9d_1080p-transparent.webm` (`6.74 MB`) at `1.08x` over `#541C2D` with smooth opacity fade-out and `12s` safety fallback. Shown once per browser, then skipped for 24 hours (`lib/utils/intro.ts`: timestamp in `localStorage`, plus an inline `<head>` script that hides the overlay before first paint for returning visitors). The video is only requested when it will play.

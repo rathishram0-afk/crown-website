@@ -24,23 +24,25 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "CROWNEDIA | Premium Outdoor Advertising Platform – Chennai",
+    default: "CROWNEDIA | Outdoor Advertising in Chennai",
     template: "%s | CROWNEDIA",
   },
   description:
-    "YOUR BRAND. EVERYWHERE. Full-service outdoor advertising in Chennai: hoardings, unipoles, LED screens, transit media, fabrication, and flex & vinyl printing.",
+    "YOUR BRAND. EVERYWHERE. Outdoor advertising across Chennai: hoardings, bus and bus shelter branding, auto panel branding, mobile van branding, traffic signage boards and newspaper inserts.",
   keywords: [
     "outdoor advertising Chennai",
-    "hoardings Chennai",
-    "LED screen advertising",
-    "unipole advertising",
-    "billboard advertising",
+    "hoarding advertising Chennai",
+    "billboard advertising Chennai",
+    "bus branding Chennai",
+    "bus shelter advertising",
+    "auto panel branding",
+    "mobile van branding",
     "CROWNEDIA",
   ],
   openGraph: {
-    title: "CROWNEDIA | Premium Outdoor Advertising Platform",
+    title: "CROWNEDIA | Outdoor Advertising in Chennai",
     description:
-      "Hoardings, LED screens, fabrication and flex & vinyl fixing across Chennai.",
+      "Hoardings, transit branding, traffic signage and newspaper inserts across Chennai.",
     type: "website",
     locale: "en_IN",
     siteName: "CROWNEDIA",

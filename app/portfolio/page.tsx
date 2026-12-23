@@ -93,7 +93,7 @@ export default function PortfolioPage() {
                 <div className="relative aspect-[4/3] w-full bg-[#281018] overflow-hidden">
                   <Image
                     src={item.image}
-                    alt={item.title}
+                    alt={`${item.title} campaign photo`}
                     fill
                     priority={idx === 0}
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -222,7 +222,7 @@ export default function PortfolioPage() {
           >
             <Image
               src={lightboxItem.image}
-              alt={lightboxItem.title}
+              alt={`${lightboxItem.title} campaign photo, enlarged`}
               fill
               sizes="90vw"
               className="object-contain"

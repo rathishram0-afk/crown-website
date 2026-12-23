@@ -27,7 +27,7 @@ export function ServiceCard({ service, priority = false }: ServiceCardProps) {
       <div className="relative h-52 w-full bg-[#281018] overflow-hidden">
         <ServiceImagePlaceholder
           src={service.main_image}
-          alt={service.title}
+          alt={`${service.title} example`}
           title={service.title}
           priority={priority}
           className="group-hover:scale-[1.04] transition-transform duration-500 ease-out"
@@ -47,7 +47,7 @@ export function ServiceCard({ service, priority = false }: ServiceCardProps) {
           <h2 className="font-display font-bold text-xl text-[#241A1E]">
             {service.title}
           </h2>
-          <p className="text-sm text-[#9C7880] leading-relaxed">
+          <p className="text-sm text-[#6E4E56] leading-relaxed">
             {service.short_description}
           </p>
         </div>

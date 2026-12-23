@@ -14,13 +14,13 @@ export function ClientsMarquee() {
       className="bg-[#F8F5F0] py-16 sm:py-20 overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 text-center space-y-2.5 mb-10">
-        <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#B9955B]">
+        <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#7A5C2E]">
           OUR CLIENTS
         </span>
         <h2 className="font-display font-bold text-3xl sm:text-5xl text-[#241A1E]">
           Brands That Trust CROWNEDIA
         </h2>
-        <p className="text-sm sm:text-base text-[#9C7880] max-w-xl mx-auto">
+        <p className="text-sm sm:text-base text-[#6E4E56] max-w-xl mx-auto">
           Building visibility and lasting impressions for brands across Chennai.
         </p>
       </div>

@@ -73,7 +73,7 @@ export function LocationDetailPanel({
 
   return (
     <>
-      <div className="glass-card rounded-3xl overflow-hidden flex flex-col bg-[#FFFDF8]/95 border border-[#B9955B]/35 shadow-2xl">
+      <div className="glass-card rounded-3xl overflow-hidden flex flex-col bg-[#FFFFFF]/95 border border-[#B9955B]/35 shadow-2xl">
         {/* Header Bar */}
         <div className="flex items-center justify-between px-5 py-3.5 bg-[#541C2D] text-white">
           <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#D6B46E] truncate">
@@ -235,7 +235,7 @@ export function LocationDetailPanel({
                   <h2 className="font-display font-bold text-xl text-[#241A1E]">
                     {disp.title}
                   </h2>
-                  <p className="text-xs font-semibold text-[#B9955B] mt-0.5">
+                  <p className="text-xs font-semibold text-[#7A5C2E] mt-0.5">
                     {disp.subtitle}
                   </p>
                 </>
@@ -246,7 +246,7 @@ export function LocationDetailPanel({
           <div className="grid grid-cols-2 gap-2.5">
             {location.landmark && (
               <div className="p-3 rounded-xl bg-[#F8F5F0] border border-[#B9955B]/20 col-span-2">
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#9C7880]">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#6E4E56]">
                   Landmark
                 </span>
                 <span className="text-sm font-bold text-[#241A1E]">
@@ -256,7 +256,7 @@ export function LocationDetailPanel({
             )}
             {location.direction && (
               <div className="p-3 rounded-xl bg-[#F8F5F0] border border-[#B9955B]/20 col-span-2">
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#9C7880]">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#6E4E56]">
                   Direction
                 </span>
                 <span className="text-sm font-bold text-[#241A1E]">
@@ -266,7 +266,7 @@ export function LocationDetailPanel({
             )}
             {location.mediaType && (
               <div className="p-3 rounded-xl bg-[#F8F5F0] border border-[#B9955B]/20">
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#9C7880]">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#6E4E56]">
                   Media Type
                 </span>
                 <span className="text-sm font-bold text-[#541C2D]">
@@ -275,7 +275,7 @@ export function LocationDetailPanel({
               </div>
             )}
             <div className="p-3 rounded-xl bg-[#F8F5F0] border border-[#B9955B]/20">
-              <span className="block text-[10px] font-bold uppercase tracking-wider text-[#9C7880]">
+              <span className="block text-[10px] font-bold uppercase tracking-wider text-[#6E4E56]">
                 Dimensions
               </span>
               <span className="text-sm font-bold text-[#541C2D]">
@@ -284,7 +284,7 @@ export function LocationDetailPanel({
             </div>
             {location.widthFt && location.heightFt && (
               <div className="p-3 rounded-xl bg-[#F8F5F0] border border-[#B9955B]/20">
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#9C7880]">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#6E4E56]">
                   Total Area
                 </span>
                 <span className="text-sm font-bold text-[#541C2D]">
@@ -294,7 +294,7 @@ export function LocationDetailPanel({
             )}
             {location.lighting && (
               <div className="p-3 rounded-xl bg-[#F8F5F0] border border-[#B9955B]/20">
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#9C7880]">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#6E4E56]">
                   Lighting
                 </span>
                 <span className="text-sm font-bold text-[#241A1E]">
@@ -304,7 +304,7 @@ export function LocationDetailPanel({
             )}
             {location.availability && (
               <div className="p-3 rounded-xl bg-[#F8F5F0] border border-[#B9955B]/20">
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#9C7880]">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#6E4E56]">
                   Availability
                 </span>
                 <span className="text-sm font-bold text-emerald-700">
@@ -314,7 +314,7 @@ export function LocationDetailPanel({
             )}
             {location.costPerMonth && (
               <div className="p-3 rounded-xl bg-[#F8F5F0] border border-[#B9955B]/20 col-span-2">
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#9C7880]">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#6E4E56]">
                   Monthly Cost
                 </span>
                 <span className="text-sm font-bold text-[#541C2D]">
@@ -327,7 +327,7 @@ export function LocationDetailPanel({
             )}
             {location.sides && (
               <div className="p-3 rounded-xl bg-[#F8F5F0] border border-[#B9955B]/20">
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#9C7880]">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#6E4E56]">
                   Sides
                 </span>
                 <span className="text-sm font-bold text-[#241A1E]">
@@ -343,7 +343,7 @@ export function LocationDetailPanel({
           </p>
 
           {!location.coordinatesVerified && (
-            <p className="text-[11px] text-[#9C7880] italic">
+            <p className="text-[11px] text-[#6E4E56] italic">
               Map pin uses approximate area coordinates (pending exact GPS
               confirmation).
             </p>

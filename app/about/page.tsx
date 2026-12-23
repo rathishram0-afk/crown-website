@@ -32,7 +32,7 @@ export default function AboutPage() {
           <h2 className="font-display font-bold text-2xl text-[#241A1E]">
             Our Vision
           </h2>
-          <p className="text-base leading-relaxed text-[#9C7880]">
+          <p className="text-base leading-relaxed text-[#6E4E56]">
             To be Chennai&apos;s most trusted outdoor media partner — known for
             prime, high-impact locations, transparent site availability, and
             dependable campaign execution from brief to billboard.
@@ -46,7 +46,7 @@ export default function AboutPage() {
           <h2 className="font-display font-bold text-2xl text-[#241A1E]">
             Our Mission
           </h2>
-          <p className="text-base leading-relaxed text-[#9C7880]">
+          <p className="text-base leading-relaxed text-[#6E4E56]">
             To deliver measurable street-level visibility for brands of every
             size by combining strategic location planning, in-house steel
             fabrication, crisp large-format printing, and responsive on-ground

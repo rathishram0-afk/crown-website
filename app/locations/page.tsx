@@ -142,7 +142,7 @@ export default function LocationsPage() {
         <div className="flex items-center justify-between gap-6">
           <div className="flex items-center gap-6">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B9955B]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7A5C2E]">
                 Our Inventory
               </span>
               <h1 className="font-display font-bold text-4xl text-[#241A1E]">
@@ -150,7 +150,7 @@ export default function LocationsPage() {
               </h1>
             </div>
             <div className="h-10 w-px bg-[#B9955B]/35" />
-            <p className="text-sm text-[#5C4636] max-w-[260px] leading-snug">
+            <p className="text-sm text-[#6E4E56] max-w-[260px] leading-snug">
               Prime outdoor media sites across Chennai and key growth corridors.
             </p>
           </div>
@@ -162,7 +162,7 @@ export default function LocationsPage() {
                 <span className="block font-display font-bold text-xl leading-none text-[#241A1E]">
                   {String(CONFIRMED_LOCATIONS.length).padStart(2, "0")}
                 </span>
-                <span className="text-[11px] text-[#9C7880]">Locations</span>
+                <span className="text-[11px] text-[#6E4E56]">Locations</span>
               </div>
             </div>
             <div className="flex items-center gap-2.5">
@@ -171,7 +171,7 @@ export default function LocationsPage() {
                 <span className="block font-display font-bold text-xl leading-none text-[#241A1E]">
                   {TOTAL_PHOTOS}
                 </span>
-                <span className="text-[11px] text-[#9C7880]">Site Photos</span>
+                <span className="text-[11px] text-[#6E4E56]">Site Photos</span>
               </div>
             </div>
             <div className="flex items-center gap-2.5">
@@ -180,7 +180,7 @@ export default function LocationsPage() {
                 <span className="block font-display font-bold text-xl leading-none text-[#241A1E]">
                   6+
                 </span>
-                <span className="text-[11px] text-[#9C7880]">Key Areas</span>
+                <span className="text-[11px] text-[#6E4E56]">Key Areas</span>
               </div>
             </div>
           </div>
@@ -222,7 +222,7 @@ export default function LocationsPage() {
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-[#541C2D] hover:text-[#B9955B] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-[#541C2D] hover:text-[#7A5C2E] cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Reset Filters
@@ -272,7 +272,7 @@ export default function LocationsPage() {
                             {disp.title}
                           </h2>
                         </div>
-                        <p className="text-[11px] text-[#9C7880] truncate mt-0.5">
+                        <p className="text-[11px] text-[#6E4E56] truncate mt-0.5">
                           {disp.subtitle}
                         </p>
                       </>
@@ -296,7 +296,7 @@ export default function LocationsPage() {
               onFocusMap={() => setFocusTrigger((n) => n + 1)}
             />
           ) : (
-            <div className="glass-card rounded-3xl p-10 text-center text-sm text-[#9C7880]">
+            <div className="glass-card rounded-3xl p-10 text-center text-sm text-[#6E4E56]">
               Select a location from the list or map to inspect its details.
             </div>
           )}

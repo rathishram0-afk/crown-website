@@ -46,4 +46,5 @@ Per security and honesty guidelines, TLS verification was not bypassed. Architec
 
 ## 4. Page-by-Page Implementation Plan
 1. **Phase 1 (Completed):** Create `DESIGN.md`, `RESEARCH-REPORT.md`, and align `globals.css`, `Header`, `HeroSection`, Homepage, and `Admin` sidebar.
-2. **Phase 2 (Next, upon approval):** Sync `/about`, `/services`, `/services/[slug]`, `/portfolio` (add category filters), `/clients`, `/contact`, and `/quote` to the exact `DESIGN.md` tokens (`#541C2D`, `#B9955B`, `#D6B46E`, `#241A1E`) and extract shared `GlossyButton`, `GlassCard`, and `SectionHeading` components.
+2. **Phase 2 (Completed 2026-12-23, except portfolio category filters):** Sync `/about`, `/services`, `/services/[slug]`, `/portfolio` (add category filters), `/clients`, `/contact`, and `/quote` to the exact `DESIGN.md` tokens (`#541C2D`, `#B9955B`, `#D6B46E`, `#241A1E`) and extract shared `GlossyButton`, `GlassCard`, and `SectionHeading` components.
+   - Status: every page now uses only `DESIGN.md` tokens (the last old colours were removed from `/quote`, the homepage ticker, the footer, admin and the locations panel). Shared `GlossyButton` and `SectionHeading` exist; there is no separate `GlassCard` component (the `.glass-card` class is used). Portfolio category filters are not built: the 7 portfolio images have no categories yet.

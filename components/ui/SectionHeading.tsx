@@ -27,7 +27,7 @@ export function SectionHeading({
         className
       )}
     >
-      <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#B9955B]">
+      <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#7A5C2E]">
         {eyebrow}
       </span>
       <GoldLineReveal className={align === "center" ? "mx-auto" : ""} />
@@ -40,7 +40,7 @@ export function SectionHeading({
         )}
       </h1>
       {subtitle && (
-        <p className="text-base sm:text-lg text-[#9C7880] leading-relaxed">
+        <p className="text-base sm:text-lg text-[#6E4E56] leading-relaxed">
           {subtitle}
         </p>
       )}

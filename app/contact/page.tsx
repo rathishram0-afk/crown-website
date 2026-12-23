@@ -35,7 +35,7 @@ export default function ContactPage() {
           <h2 className="font-display font-bold text-xl text-[#241A1E]">
             Call or WhatsApp
           </h2>
-          <div className="space-y-1 text-sm text-[#9C7880]">
+          <div className="space-y-1 text-sm text-[#6E4E56]">
             <p>
               <a
                 href={SITE_CONTACT.telHref}
@@ -63,7 +63,7 @@ export default function ContactPage() {
           <h2 className="font-display font-bold text-xl text-[#241A1E]">
             Email Us
           </h2>
-          <div className="space-y-1 text-sm text-[#9C7880]">
+          <div className="space-y-1 text-sm text-[#6E4E56]">
             <p>
               <a
                 href={`mailto:${SITE_CONTACT.primaryEmail}`}
@@ -86,7 +86,7 @@ export default function ContactPage() {
             <h2 className="font-display font-bold text-xl text-[#241A1E]">
               Office
             </h2>
-            <p className="text-sm text-[#9C7880] leading-relaxed">
+            <p className="text-sm text-[#6E4E56] leading-relaxed">
               {SITE_CONTACT.address}
             </p>
             <a

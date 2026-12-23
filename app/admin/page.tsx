@@ -171,7 +171,7 @@ export default function AdminDashboardPage() {
 
         <Link
           href="/"
-          className="hidden lg:inline-flex items-center gap-2 text-xs font-semibold text-white/70 hover:text-[#C6A45C] pt-6 border-t border-white/10"
+          className="hidden lg:inline-flex items-center gap-2 text-xs font-semibold text-white/70 hover:text-[#D6B46E] pt-6 border-t border-white/10"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Public Website
@@ -182,9 +182,9 @@ export default function AdminDashboardPage() {
       <div className="flex-1 p-5 sm:p-8 lg:p-10 space-y-6 overflow-x-hidden">
         {/* Config Banner */}
         {!supabaseReady && (
-          <div className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-[#111827] text-[#FFFDF8] text-xs sm:text-sm">
+          <div className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-[#281018] text-[#FFFFFF] text-xs sm:text-sm">
             <div className="flex items-center gap-2.5">
-              <AlertTriangle className="w-4 h-4 text-[#C6A45C] shrink-0" />
+              <AlertTriangle className="w-4 h-4 text-[#D6B46E] shrink-0" />
               <span>
                 <strong>Local Demo Mode:</strong> Supabase credentials are not
                 configured in <code>.env.local</code>. Changes below update
@@ -193,7 +193,7 @@ export default function AdminDashboardPage() {
             </div>
             <Link
               href="/"
-              className="lg:hidden text-[#C6A45C] font-bold shrink-0"
+              className="lg:hidden text-[#D6B46E] font-bold shrink-0"
             >
               Site
             </Link>
@@ -209,7 +209,7 @@ export default function AdminDashboardPage() {
 
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="bg-white rounded-2xl p-5 border border-black/5 shadow-sm">
-                <span className="text-xs font-bold uppercase text-[#777777]">
+                <span className="text-xs font-bold uppercase text-[#5E5E5E]">
                   Total Locations
                 </span>
                 <span className="block font-display font-black text-3xl mt-1">
@@ -217,15 +217,15 @@ export default function AdminDashboardPage() {
                 </span>
               </div>
               <div className="bg-white rounded-2xl p-5 border border-black/5 shadow-sm">
-                <span className="text-xs font-bold uppercase text-[#777777]">
+                <span className="text-xs font-bold uppercase text-[#5E5E5E]">
                   Available
                 </span>
-                <span className="block font-display font-black text-3xl mt-1 text-[#A7741C]">
+                <span className="block font-display font-black text-3xl mt-1 text-[#7A5C2E]">
                   {availableCount}
                 </span>
               </div>
               <div className="bg-white rounded-2xl p-5 border border-black/5 shadow-sm">
-                <span className="text-xs font-bold uppercase text-[#777777]">
+                <span className="text-xs font-bold uppercase text-[#5E5E5E]">
                   Booked
                 </span>
                 <span className="block font-display font-black text-3xl mt-1">
@@ -233,7 +233,7 @@ export default function AdminDashboardPage() {
                 </span>
               </div>
               <div className="bg-white rounded-2xl p-5 border border-black/5 shadow-sm">
-                <span className="text-xs font-bold uppercase text-[#777777]">
+                <span className="text-xs font-bold uppercase text-[#5E5E5E]">
                   Total Enquiries
                 </span>
                 <span className="block font-display font-black text-3xl mt-1">
@@ -255,11 +255,11 @@ export default function AdminDashboardPage() {
                     >
                       <div>
                         <p className="font-bold text-sm">{e.full_name}</p>
-                        <p className="text-xs text-[#777777]">
+                        <p className="text-xs text-[#5E5E5E]">
                           {e.company_name} · {e.service_names.join(", ")}
                         </p>
                       </div>
-                      <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#C6A45C]/20 text-[#111827]">
+                      <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#D6B46E]/20 text-[#281018]">
                         {e.status}
                       </span>
                     </div>
@@ -279,15 +279,15 @@ export default function AdminDashboardPage() {
                     >
                       <div>
                         <p className="font-bold text-sm">{l.name}</p>
-                        <p className="text-xs text-[#777777]">
+                        <p className="text-xs text-[#5E5E5E]">
                           {l.area} · {l.format} · {l.dimensions}
                         </p>
                       </div>
                       <span
                         className={`text-xs font-bold px-2.5 py-1 rounded-full ${
                           l.availability === "Available"
-                            ? "bg-[#C6A45C] text-[#111827]"
-                            : "bg-black/10 text-[#111827]"
+                            ? "bg-[#D6B46E] text-[#281018]"
+                            : "bg-black/10 text-[#281018]"
                         }`}
                       >
                         {l.availability}
@@ -308,7 +308,7 @@ export default function AdminDashboardPage() {
                 Locations Manager
               </h1>
               <div className="flex gap-2">
-                <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-black/10 text-xs font-bold cursor-pointer hover:border-[#C6A45C]">
+                <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-black/10 text-xs font-bold cursor-pointer hover:border-[#D6B46E]">
                   <Upload className="w-4 h-4" />
                   Import KML / CSV
                   <input type="file" accept=".kml,.csv" className="hidden" />
@@ -325,7 +325,7 @@ export default function AdminDashboardPage() {
                     };
                     setLocations([newLoc, ...locations]);
                   }}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#C6A45C] text-[#111827] text-xs font-bold cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#D6B46E] text-[#281018] text-xs font-bold cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   Add Location
@@ -335,7 +335,7 @@ export default function AdminDashboardPage() {
 
             <div className="bg-white rounded-2xl border border-black/5 shadow-sm overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="bg-[#F7F5F0] text-xs uppercase text-[#777777]">
+                <thead className="bg-[#F7F5F0] text-xs uppercase text-[#5E5E5E]">
                   <tr>
                     <th className="p-4">Site Name</th>
                     <th className="p-4">Area</th>
@@ -356,8 +356,8 @@ export default function AdminDashboardPage() {
                         <span
                           className={`text-xs font-bold px-2.5 py-1 rounded-full ${
                             loc.availability === "Available"
-                              ? "bg-[#C6A45C] text-[#111827]"
-                              : "bg-black/10 text-[#111827]"
+                              ? "bg-[#D6B46E] text-[#281018]"
+                              : "bg-black/10 text-[#281018]"
                           }`}
                         >
                           {loc.availability}
@@ -367,7 +367,7 @@ export default function AdminDashboardPage() {
                         <button
                           type="button"
                           onClick={() => toggleLocationAvailability(loc.id)}
-                          className="text-xs font-bold text-[#A7741C] hover:underline cursor-pointer"
+                          className="text-xs font-bold text-[#7A5C2E] hover:underline cursor-pointer"
                         >
                           Toggle Status
                         </button>
@@ -393,11 +393,11 @@ export default function AdminDashboardPage() {
                   className="bg-white rounded-2xl p-5 border border-black/5 shadow-sm flex flex-col justify-between gap-4"
                 >
                   <div>
-                    <span className="text-[11px] font-bold uppercase text-[#A7741C]">
+                    <span className="text-[11px] font-bold uppercase text-[#7A5C2E]">
                       {srv.category}
                     </span>
                     <h2 className="font-bold text-base mt-1">{srv.title}</h2>
-                    <p className="text-xs text-[#777777] mt-1">
+                    <p className="text-xs text-[#5E5E5E] mt-1">
                       {srv.short_description}
                     </p>
                   </div>
@@ -413,7 +413,7 @@ export default function AdminDashboardPage() {
                     <button
                       type="button"
                       onClick={() => toggleServicePublished(srv.id)}
-                      className="text-xs font-bold text-[#A7741C] hover:underline cursor-pointer"
+                      className="text-xs font-bold text-[#7A5C2E] hover:underline cursor-pointer"
                     >
                       {srv.is_published ? "Unpublish" : "Publish"}
                     </button>
@@ -463,14 +463,14 @@ export default function AdminDashboardPage() {
                   <div className="space-y-1">
                     <p className="font-bold text-base">
                       {enq.full_name}{" "}
-                      <span className="font-normal text-sm text-[#777777]">
+                      <span className="font-normal text-sm text-[#5E5E5E]">
                         ({enq.company_name})
                       </span>
                     </p>
-                    <p className="text-xs text-[#777777]">
+                    <p className="text-xs text-[#5E5E5E]">
                       {enq.phone} · {enq.email} · {enq.duration}
                     </p>
-                    <p className="text-xs text-[#111827]">
+                    <p className="text-xs text-[#281018]">
                       <strong>Services:</strong> {enq.service_names.join(", ")}
                     </p>
                   </div>
@@ -509,11 +509,11 @@ export default function AdminDashboardPage() {
                   key={c.id}
                   className="bg-white rounded-2xl p-5 border border-black/5 shadow-sm space-y-2"
                 >
-                  <span className="text-[11px] font-bold uppercase text-[#A7741C]">
+                  <span className="text-[11px] font-bold uppercase text-[#7A5C2E]">
                     {c.format}
                   </span>
                   <h2 className="font-bold text-base">{c.title}</h2>
-                  <p className="text-xs text-[#777777]">{c.location_name}</p>
+                  <p className="text-xs text-[#5E5E5E]">{c.location_name}</p>
                 </div>
               ))}
             </div>
@@ -526,7 +526,7 @@ export default function AdminDashboardPage() {
             <h1 className="font-display font-black text-2xl uppercase">
               Platform Settings
             </h1>
-            <p className="text-sm text-[#5C4636]">
+            <p className="text-sm text-[#6E4E56]">
               Configure Supabase Authentication, PostgreSQL migrations, and
               Google Maps API keys in <code>.env.local</code>.
             </p>

@@ -47,3 +47,18 @@
 1. **WCAG AA Color Contrast (`color-contrast`):** On `#F8F5F0` Warm Ivory, `#B9955B` (2.57:1) and `#9C7880` (3.56:1) are below 4.5:1 for small text. Darken small-text variants slightly (e.g., `#7A5C2E` / `#6E4E56`) while keeping `#B9955B` for borders and large accents.
 2. **Horizontal Overflow on `/`:** Wrap the rotated marquee in `FormatShowcase.tsx` (or `<main>`) with `overflow-x-hidden` to eliminate the `20.8px` horizontal scroll.
 3. **Environment Keys:** Add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` in `.env.local` for live database and map rendering.
+
+---
+
+## 5. Status Update — 2026-12-23
+Re-checked on a production build (`next start`), mobile Lighthouse 12.
+
+**Route inventory now:** `/services` & `/services/[slug]` (7 services); `/locations` & `/locations/[slug]` (18 confirmed sites, Leaflet + OpenStreetMap; no Google Maps).
+
+| P2 item | Status |
+|---|---|
+| 1. Colour contrast | **Fixed.** Small text on light backgrounds moved to `#7A5C2E` / `#6E4E56` (see `DESIGN.md` §3). Accessibility: `/` 95→100, `/about` 96→100, `/clients` 94→100, `/contact` 96→100, `/locations` 92→96, `/locations/[slug]` 96→100, `/portfolio` 95→100, `/quote` 87→100, `/services` 96→100, `/services/[slug]` 96→100. Also fixed: quote form labels, heading order, image alt text, an aria-label mismatch. Remaining: overlapping map pins on `/locations` (`target-size`). |
+| 2. Horizontal overflow on `/` | **Resolved.** Page width equals viewport at 390 px on `/`, `/locations`, `/locations/[slug]`, `/quote`, `/portfolio`. |
+| 3. Environment keys | **Open.** Needs the project's Supabase URL and anon key in `.env.local`. The Google Maps key is no longer needed (Leaflet). |
+
+**Security (2026-12-23):** `npm audit` 0 vulnerabilities (postcss override, zod 4); security headers added; image optimizer limited to local images; `/admin` behind Basic Auth (`ADMIN_USERNAME` / `ADMIN_PASSWORD`, 404 in production when unset); `supabase/migrations/0002_security_hardening.sql` tightens enquiry inserts and `is_admin()`.

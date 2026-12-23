@@ -9,7 +9,9 @@
 - **Warm Ivory:** `#F8F5F0`
 - **Pure White:** `#FFFFFF`
 - **Dark Espresso:** `#241A1E`
-- **Muted Rose:** `#9C7880`
+- **Muted Rose:** `#9C7880` (decorative only)
+- **Gold text on light:** `#7A5C2E` (small gold text on ivory/white)
+- **Rose text on light:** `#6E4E56` (secondary text on ivory/white)
 
 ## Typography
 - **Display / Headings:** `Playfair Display` (`.font-display`, `.font-serif-accent`)

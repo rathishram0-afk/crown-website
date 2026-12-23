@@ -18,7 +18,7 @@ export function ProcessAndCta() {
         className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 pb-24 flex flex-col gap-10"
       >
         <div>
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#B9955B]">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#7A5C2E]">
             How It Works
           </span>
           <h2 className="font-display font-bold text-3xl sm:text-5xl text-[#241A1E] mt-1">
@@ -39,7 +39,7 @@ export function ProcessAndCta() {
                 {p.n}
               </span>
               <span className="text-lg font-bold text-[#241A1E]">{p.t}</span>
-              <span className="text-sm leading-relaxed text-[#9C7880]">
+              <span className="text-sm leading-relaxed text-[#6E4E56]">
                 {p.d}
               </span>
             </div>

@@ -26,7 +26,9 @@
 | `--warm-ivory` | `#F8F5F0` | Primary page background |
 | `--pure-white` | `#FFFFFF` | Glossy card highlights, dark-surface text |
 | `--dark-espresso` | `#241A1E` | Primary body & heading text on light backgrounds |
-| `--muted-rose` | `#9C7880` | Secondary/caption text on light backgrounds |
+| `--muted-rose` | `#9C7880` | Decorative rose accents only (3.6:1 on ivory: too low for text) |
+| `--gold-text` | `#7A5C2E` | Small gold text on light backgrounds: eyebrows, labels, links (5.7:1 on ivory) |
+| `--rose-text` | `#6E4E56` | Secondary/caption text on light backgrounds (6.7:1 on ivory) |
 
 ## 4. Typography System
 - **Display / Headings:** `Playfair Display` (weights 500, 600, 700, 800; italic for gold editorial emphasis such as *your Brand.*, *near you.*, *Visible.*).
@@ -36,7 +38,7 @@
 - **Hero H1:** `clamp(40px, 5.2vw, 74px)`, uppercase, `line-height: 1.02`, `letter-spacing: -0.02em`.
 - **Section H2:** `text-3xl sm:text-5xl`, `Playfair Display` bold.
 - **Card Title:** `text-lg` to `text-xl`, bold.
-- **Eyebrow:** `12px`, uppercase, `tracking-[0.2em]`, Champagne Gold `#B9955B`.
+- **Eyebrow:** `12px`, uppercase, `tracking-[0.2em]`; `#7A5C2E` on light backgrounds, Champagne Gold `#B9955B` on burgundy/dark.
 - **Body:** `15px–18px`, `line-height: 1.6`.
 
 ## 6. Spacing Scale
@@ -46,7 +48,7 @@
 
 ## 7. Grid & Layout Principles
 - 12-column responsive grid on desktop (`lg:grid-cols-12`), 4-column service/step grids (`lg:grid-cols-4`), 3-column location/portfolio grids (`lg:grid-cols-3`).
-- Locations discovery: 5/7 split (Left: filters + listings, Right: sticky interactive Google Map).
+- Locations discovery: 5/7 split (Left: filters + listings, Right: sticky interactive Leaflet map).
 
 ## 8. Border Radius System
 - **Buttons & Pills:** `rounded-full` (`9999px`).
@@ -85,7 +87,8 @@
 - Next.js `<Image>` with `object-cover`, lazy loading for below-the-fold assets, `priority` for hero/above-the-fold.
 
 ## 17. Map UI Styling
-- Google Maps JavaScript API with custom circular markers (`#D4A23A` / `#B9955B` Available, `#111827` / `#281018` Booked) and floating `.glass-card` preview popups.
+- Leaflet + React-Leaflet with OpenStreetMap tiles (no API key). Custom transparent crown pin (`/images/location/crown-map-pin.png`); the selected pin is larger with a champagne-gold glow. Nearby pins fan out at low zoom with dashed `#B9955B` leader lines.
+- Site details open in a `.glass-card` side panel (`components/locations/LocationDetailPanel.tsx`), not a map popup. Detail pages use a single-site map that loads when scrolled into view (`components/locations/LocationSiteMap.tsx`).
 
 ## 18. Hover States
 - Subtle elevation (`-translate-y-1`), brightness lift (`brightness(1.06)`), and border gold accentuation.
@@ -101,6 +104,8 @@
 
 ## 21. Accessibility Requirements
 - WCAG AA contrast on all text over glass/gradient overlays, semantic HTML (`header`, `main`, `nav`, `footer`), `aria-label` on icon buttons, keyboard-focusable controls.
+- Small text on Warm Ivory/white uses `#7A5C2E` (gold) or `#6E4E56` (rose), never `#B9955B` or `#9C7880`, which fail 4.5:1 there. `#B9955B` stays for borders, icons, large display text and text on burgundy (4.75:1).
+- Form fields have a `<label htmlFor>`; groups of toggle buttons use `role="group"` + `aria-labelledby` and `aria-pressed`. An `aria-label` must contain the visible text.
 
 ## 22. Performance Guidelines
 - Avoid applying `backdrop-filter` to full-screen background images; limit blur to cards, navbars, and overlays.

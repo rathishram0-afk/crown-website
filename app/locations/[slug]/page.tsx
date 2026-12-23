@@ -122,7 +122,7 @@ export default async function LocationDetailPage({
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 pt-6 sm:pt-10 lg:pt-12 space-y-8 sm:space-y-12">
         <Link
           href="/locations"
-          className="inline-flex items-center gap-2 py-2 text-sm font-bold text-[#541C2D] hover:text-[#B9955B] transition-colors"
+          className="inline-flex items-center gap-2 py-2 text-sm font-bold text-[#541C2D] hover:text-[#7A5C2E] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           All locations

@@ -45,7 +45,7 @@ export function ServiceDetailAnimated({ service }: ServiceDetailAnimatedProps) {
     >
       <Link
         href="/services"
-        className="inline-flex items-center gap-2 text-sm font-bold text-[#541C2D] hover:text-[#B9955B] transition-colors"
+        className="inline-flex items-center gap-2 text-sm font-bold text-[#541C2D] hover:text-[#7A5C2E] transition-colors"
       >
         <ArrowLeft className="w-4 h-4" />
         Back to all services
@@ -76,7 +76,7 @@ export function ServiceDetailAnimated({ service }: ServiceDetailAnimatedProps) {
             ))}
           </h1>
 
-          <p className="sd-desc text-base sm:text-lg text-[#9C7880] leading-relaxed">
+          <p className="sd-desc text-base sm:text-lg text-[#6E4E56] leading-relaxed">
             {service.description}
           </p>
 
@@ -87,7 +87,7 @@ export function ServiceDetailAnimated({ service }: ServiceDetailAnimatedProps) {
                 key={sp.label}
                 className="sd-spec glass-card rounded-2xl p-4 flex flex-col gap-1"
               >
-                <span className="text-[11px] font-bold tracking-[0.12em] text-[#B9955B]">
+                <span className="text-[11px] font-bold tracking-[0.12em] text-[#7A5C2E]">
                   {sp.label}
                 </span>
                 <span className="text-sm font-bold text-[#241A1E]">
