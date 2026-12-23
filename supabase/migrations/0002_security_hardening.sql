@@ -44,8 +44,16 @@ alter table public.enquiries add constraint enquiries_field_lengths check (
   and (duration is null or char_length(duration) <= 40)
   and (budget is null or char_length(budget) <= 60)
   and (requirements is null or char_length(requirements) <= 2000)
+  -- Arrays: bounded count, string elements only, bounded element length
+  -- (matches lib/validations/enquiry.ts), and a bounded total size.
   and jsonb_typeof(service_names) = 'array' and jsonb_array_length(service_names) <= 20
+  and octet_length(service_names::text) <= 8192
+  and not jsonb_path_exists(service_names, '$[*] ? (@.type() != "string")')
+  and not jsonb_path_exists(service_names, '$[*] ? (@ like_regex "^.{81}" flag "s")')
   and jsonb_typeof(preferred_locations) = 'array' and jsonb_array_length(preferred_locations) <= 30
+  and octet_length(preferred_locations::text) <= 16384
+  and not jsonb_path_exists(preferred_locations, '$[*] ? (@.type() != "string")')
+  and not jsonb_path_exists(preferred_locations, '$[*] ? (@ like_regex "^.{121}" flag "s")')
 ) not valid;  -- not valid: existing rows (if any) are not re-checked; new rows are.
 
 -- 4. Profiles: RLS is on with no policies, so nobody can read or change roles through the API

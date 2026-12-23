@@ -62,3 +62,14 @@ Re-checked on a production build (`next start`), mobile Lighthouse 12.
 | 3. Environment keys | **Open.** Needs the project's Supabase URL and anon key in `.env.local`. The Google Maps key is no longer needed (Leaflet). |
 
 **Security (2026-12-23):** `npm audit` 0 vulnerabilities (postcss override, zod 4); security headers added; image optimizer limited to local images; `/admin` behind Basic Auth (`ADMIN_USERNAME` / `ADMIN_PASSWORD`, 404 in production when unset); `supabase/migrations/0002_security_hardening.sql` tightens enquiry inserts and `is_admin()`.
+
+**Migration 0002 check (2026-12-23):** run against a local PostgreSQL 18 database loaded with `0001` plus stand-ins for Supabase's `anon`/`authenticated` roles and `auth` schema; it applies cleanly and re-runs cleanly.
+
+| As the anonymous visitor role | Result |
+|---|---|
+| Insert with the longest real site label (65 chars), an empty locations list, 20 services, an 80-char item | Accepted |
+| Item over the limit (81-char service, 121-char location, also across a line break), a 1 MB item, a number or object as an item, 21 services, a non-array | Rejected by `enquiries_field_lengths` |
+| Set `status` other than `New` | Rejected by row-level security |
+| Write `internal_notes`; read `enquiries` or `profiles` | Permission denied |
+
+Still to do: apply it to the real Supabase project once it is connected (item 3).
