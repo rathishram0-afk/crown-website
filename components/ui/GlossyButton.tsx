@@ -1,6 +1,11 @@
+"use client";
+
 import React from "react";
-import Link from "next/link";
-import { cn } from "@/lib/utils";
+import { useRouter } from "next/navigation";
+import {
+  SparkleShimmerButton,
+  type SparkleShimmerPreset,
+} from "@/components/ui/sparkle-shimmer-button";
 
 interface GlossyButtonProps {
   href?: string;
@@ -21,35 +26,22 @@ export function GlossyButton({
   className,
   children,
 }: GlossyButtonProps) {
-  const variantClasses =
-    variant === "gold"
-      ? "glossy-gold-btn"
-      : variant === "burgundy"
-      ? "bg-[#541C2D] hover:bg-[#3B1421] text-white border border-[#D6B46E]/30 shadow-md"
-      : "glossy-glass-btn";
-
-  const baseClasses = cn(
-    "inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-bold text-sm sm:text-base transition-all cursor-pointer disabled:opacity-60",
-    variantClasses,
-    className
-  );
-
-  if (href) {
-    return (
-      <Link href={href} className={baseClasses}>
-        {children}
-      </Link>
-    );
-  }
+  const router = useRouter();
+  const preset: SparkleShimmerPreset =
+    variant === "burgundy" ? "burgundy" : variant === "glass" ? "obsidian" : "champagne";
 
   return (
-    <button
+    <SparkleShimmerButton
       type={type}
-      onClick={onClick}
       disabled={disabled}
-      className={baseClasses}
+      preset={preset}
+      className={className}
+      onClick={() => {
+        onClick?.();
+        if (href) router.push(href);
+      }}
     >
       {children}
-    </button>
+    </SparkleShimmerButton>
   );
 }

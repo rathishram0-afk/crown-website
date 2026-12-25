@@ -232,9 +232,7 @@ export default function LeafletMapInner({
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          updateWhenZooming={false}
-          updateWhenIdle={true}
-          keepBuffer={2}
+          keepBuffer={4}
         />
         <ZoomListener onZoomChange={setZoom} />
         <MapController

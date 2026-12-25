@@ -28,14 +28,14 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 glossy-nav">
       <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-4 px-5 sm:px-8 lg:px-14 py-3.5">
-        <Link href="/" className="flex items-center gap-3 sm:gap-3.5 group shrink-0">
+        <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group shrink-0">
           <Image
             src="/images/brand/crownedia-crown.png"
             alt="CROWNEDIA Crown"
-            width={66}
-            height={52}
+            width={52}
+            height={46}
             priority
-            className="block w-12 h-10 sm:w-[58px] sm:h-[46px] lg:w-[66px] lg:h-[52px] object-contain object-center shrink-0"
+            className="block w-10 h-9 sm:w-12 sm:h-11 lg:w-[52px] lg:h-[46px] object-contain object-center shrink-0"
           />
           <div className="flex flex-col">
             <span className="font-display font-bold text-lg tracking-[0.12em] text-[#FFFFFF] leading-none">
@@ -87,9 +87,26 @@ export function Header() {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="lg:hidden p-2.5 rounded-full bg-white/10 border border-[#D6B46E]/30 text-white"
+            className="lg:hidden p-2.5 rounded-full bg-white/10 border border-[#D6B46E]/30 text-white cursor-pointer"
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            <span className="relative block w-5 h-5">
+              <Menu
+                className={cn(
+                  "absolute inset-0 w-5 h-5 transition-all duration-300 ease-in-out origin-center",
+                  mobileOpen
+                    ? "opacity-0 scale-0 rotate-180"
+                    : "opacity-100 scale-100 rotate-0"
+                )}
+              />
+              <X
+                className={cn(
+                  "absolute inset-0 w-5 h-5 transition-all duration-300 ease-in-out origin-center",
+                  mobileOpen
+                    ? "opacity-100 scale-100 rotate-0"
+                    : "opacity-0 scale-0 -rotate-180"
+                )}
+              />
+            </span>
           </button>
         </div>
       </div>

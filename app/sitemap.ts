@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { DEMO_SERVICES } from "@/lib/data/demo-data";
 import { CONFIRMED_LOCATIONS } from "@/lib/data/locations";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.crownedia.com";
 

@@ -5,7 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CrownediaLoader } from "@/components/layout/CrownediaLoader";
 import { CrownediaStarfield } from "@/components/ui/CrownediaStarfield";
-import { INTRO_SEEN_SCRIPT } from "@/lib/utils/intro";
+import { GlobalImageLightbox } from "@/components/ui/GlobalImageLightbox";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -61,9 +61,6 @@ export default function RootLayout({
       className={`${playfair.variable} ${dmSans.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: INTRO_SEEN_SCRIPT }} />
-      </head>
       <body className="min-h-screen flex flex-col bg-[#F8F5F0] text-[#241A1E] antialiased">
         <CrownediaLoader />
         <CrownediaStarfield
@@ -74,6 +71,7 @@ export default function RootLayout({
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <GlobalImageLightbox />
       </body>
     </html>
   );

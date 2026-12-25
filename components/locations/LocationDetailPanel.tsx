@@ -12,6 +12,8 @@ import {
   ArrowRight,
   Navigation,
   ImageIcon,
+  Calendar,
+  Clock,
 } from "lucide-react";
 import { InventoryLocation } from "@/lib/data/locations";
 import { preloadImage } from "@/lib/utils/preloadImage";
@@ -312,19 +314,6 @@ export function LocationDetailPanel({
                 </span>
               </div>
             )}
-            {location.costPerMonth && (
-              <div className="p-3 rounded-xl bg-[#F8F5F0] border border-[#B9955B]/20 col-span-2">
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#6E4E56]">
-                  Monthly Cost
-                </span>
-                <span className="text-sm font-bold text-[#541C2D]">
-                  {location.costPerMonth}
-                  {location.costWithGstPerMonth
-                    ? ` (${location.costWithGstPerMonth} incl. GST)`
-                    : ""}
-                </span>
-              </div>
-            )}
             {location.sides && (
               <div className="p-3 rounded-xl bg-[#F8F5F0] border border-[#B9955B]/20">
                 <span className="block text-[10px] font-bold uppercase tracking-wider text-[#6E4E56]">
@@ -341,6 +330,42 @@ export function LocationDetailPanel({
             <MapPin className="w-4 h-4 text-[#541C2D] shrink-0 mt-0.5" />
             <span>{location.address}</span>
           </p>
+
+          {(location.captureDate || location.captureTime) && (
+            <div className="p-3.5 rounded-xl bg-[#F8F5F0] border border-[#B9955B]/25 space-y-2">
+              <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#B9955B]">
+                Photo Documentation
+              </span>
+              <div className="grid grid-cols-2 gap-3 text-xs">
+                {location.captureDate && (
+                  <div className="flex items-start gap-2">
+                    <Calendar className="w-3.5 h-3.5 text-[#541C2D] shrink-0 mt-0.5" />
+                    <div>
+                      <span className="block text-[10px] text-[#9C7880] leading-tight">
+                        Photo Captured
+                      </span>
+                      <span className="font-bold text-[#241A1E]">
+                        {location.captureDate}
+                      </span>
+                    </div>
+                  </div>
+                )}
+                {location.captureTime && (
+                  <div className="flex items-start gap-2">
+                    <Clock className="w-3.5 h-3.5 text-[#541C2D] shrink-0 mt-0.5" />
+                    <div>
+                      <span className="block text-[10px] text-[#9C7880] leading-tight">
+                        Capture Time
+                      </span>
+                      <span className="font-bold text-[#241A1E]">
+                        {location.captureTime}
+                      </span>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
 
           {!location.coordinatesVerified && (
             <p className="text-[11px] text-[#6E4E56] italic">

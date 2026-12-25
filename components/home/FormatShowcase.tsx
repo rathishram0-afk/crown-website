@@ -98,7 +98,8 @@ export function FormatShowcase() {
   return (
     <>
       {/* Tilted Gold Marquee */}
-      <div className="bg-gradient-to-r from-[#B9955B] via-[#D6B46E] to-[#B9955B] text-[#241A1E] py-5 -rotate-[1.5deg] -mx-5 overflow-hidden shadow-sm">
+      <div className="overflow-x-hidden">
+        <div className="bg-gradient-to-r from-[#B9955B] via-[#D6B46E] to-[#B9955B] text-[#241A1E] py-5 -rotate-[1.5deg] -mx-5 overflow-hidden shadow-sm">
         <div className="flex w-max whitespace-nowrap animate-marquee">
           {marqueeList.map((w, i) => (
             <span
@@ -109,6 +110,7 @@ export function FormatShowcase() {
               <span className="text-lg">✦</span>
             </span>
           ))}
+        </div>
         </div>
       </div>
 
@@ -133,7 +135,7 @@ export function FormatShowcase() {
               href="/services"
               className="inline-flex items-center gap-1.5 text-sm font-bold text-[#7A5C2E] hover:text-[#241A1E] transition-colors"
             >
-              View all 7 advertising services
+              Explore Our Advertising Services
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -189,8 +191,8 @@ export function FormatShowcase() {
             })}
           </div>
 
-          {/* Right Preview Card */}
-          <div className="relative min-h-[460px] sm:min-h-[520px] rounded-[32px] overflow-hidden border border-white/85 shadow-[0_30px_80px_rgba(122,82,30,0.16)]">
+          {/* Right Preview Card — Landscape 16:9 full-image presentation */}
+          <div className="relative aspect-[16/9] w-full rounded-[28px] overflow-hidden bg-[#281018] border border-white/85 shadow-[0_30px_80px_rgba(122,82,30,0.16)] self-center">
             {FEATURED_FORMATS.map((f, i) => {
               const on = i === fmt;
               return (
@@ -199,7 +201,7 @@ export function FormatShowcase() {
                   className="absolute inset-0 transition-all duration-700"
                   style={{
                     opacity: on ? 1 : 0,
-                    transform: on ? "scale(1)" : "scale(1.06)",
+                    transform: on ? "scale(1)" : "scale(1.03)",
                     pointerEvents: on ? "auto" : "none",
                   }}
                 >
@@ -207,7 +209,8 @@ export function FormatShowcase() {
                     src={f.image}
                     alt={`${f.t} example`}
                     fill
-                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-contain"
                   />
                 </div>
               );

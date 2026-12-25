@@ -11,7 +11,7 @@ import { getLocationDisplay } from "@/lib/utils/locationDisplay";
 const STATS = [
   { v: "18", l: "Prime Sites Across Chennai" },
   { v: "7", l: "Advertising Formats" },
-  { v: "10+", l: "Years in Outdoor Media" },
+  { v: "25+", l: "Years of Experience" },
   { v: "24/7", l: "Brand Visibility" },
 ];
 
@@ -50,7 +50,7 @@ export function StatsAndLocations() {
             Our Services
           </span>
           <h2 className="font-display font-bold text-3xl sm:text-5xl text-[#241A1E]">
-            Outdoor Advertising Solutions
+            Explore Our Advertising Services
           </h2>
           <p className="text-sm sm:text-base text-[#6E4E56]">
             A complete range of outdoor branding and advertising services to
@@ -70,6 +70,7 @@ export function StatsAndLocations() {
                   src={srv.main_image}
                   alt={`${srv.title} example`}
                   fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>

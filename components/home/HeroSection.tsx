@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { prefersReducedMotion } from "@/lib/animations/gsap";
+import { GlossyButton } from "@/components/ui/GlossyButton";
 import { CrownediaStarfield } from "@/components/ui/CrownediaStarfield";
 
 export function HeroSection() {
@@ -66,6 +67,35 @@ export function HeroSection() {
         }}
       />
 
+      {/* Champagne Gold Background Beams & Soft Ambient Glow */}
+      <div
+        ref={beamsRef}
+        aria-hidden="true"
+        className="hidden md:block absolute inset-0 pointer-events-none overflow-hidden"
+      >
+        <div
+          className="hero-beam-1 absolute -top-1/3 left-[10%] w-[70%] h-[160%] -rotate-12 opacity-50"
+          style={{
+            background:
+              "linear-gradient(90deg, transparent 42%, rgba(214, 180, 110, 0.14) 50%, transparent 58%)",
+          }}
+        />
+        <div
+          className="hero-beam-2 absolute -top-1/4 left-[28%] w-[55%] h-[150%] -rotate-12 opacity-35"
+          style={{
+            background:
+              "linear-gradient(90deg, transparent 45%, rgba(228, 198, 135, 0.12) 50%, transparent 55%)",
+          }}
+        />
+        <div
+          className="absolute top-[15%] left-[18%] w-[520px] h-[520px] rounded-full opacity-40"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(214, 180, 110, 0.16) 0%, transparent 70%)",
+          }}
+        />
+      </div>
+
       <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-14 py-20 lg:py-24">
         <div className="max-w-[560px] flex flex-col gap-6">
           {/* Badge */}
@@ -112,19 +142,13 @@ export function HeroSection() {
             transition={{ duration: 0.55, delay: 0.24, ease: "easeOut" }}
             className="flex flex-wrap gap-3.5 pt-2"
           >
-            <Link
-              href="/locations"
-              className="inline-flex items-center gap-2 glossy-gold-btn px-7 py-3.5 rounded-full font-bold text-sm sm:text-base"
-            >
+            <GlossyButton href="/locations" variant="gold">
               Explore Locations
               <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/quote"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-sm sm:text-base bg-[#281018]/45 backdrop-blur-md border border-white/75 text-white hover:bg-white/15 hover:border-[#D6B46E] transition-all"
-            >
+            </GlossyButton>
+            <GlossyButton href="/quote" variant="burgundy">
               Get a Quote
-            </Link>
+            </GlossyButton>
           </motion.div>
         </div>
       </div>

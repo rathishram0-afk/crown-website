@@ -81,23 +81,32 @@ export default function PortfolioPage() {
             </p>
           </div>
 
-          {/* 7 Original Portfolio WebP Images */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          {/* 7 Original Portfolio WebP Images — Uniform 2-Column Landscape 16:9 Grid on Desktop */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {PORTFOLIO_ITEMS.map((item, idx) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => setLightboxItem(item)}
-                className="group text-left rounded-2xl overflow-hidden bg-[#F8F5F0] text-[#241A1E] border border-[#D6B46E]/25 shadow-[0_14px_34px_rgba(0,0,0,0.28)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D6B46E] cursor-pointer flex flex-col"
+                className="group text-left rounded-2xl overflow-hidden bg-[#F8F5F0] text-[#241A1E] border border-[#D6B46E]/25 shadow-[0_14px_34px_rgba(0,0,0,0.28)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D6B46E] cursor-pointer flex flex-col h-full"
               >
-                <div className="relative aspect-[4/3] w-full bg-[#281018] overflow-hidden">
+                <div className="relative aspect-[16/9] w-full bg-[#1C0B11] overflow-hidden shrink-0">
+                  {/* Softly blurred background fill eliminates black sidebars on portrait/collage photos */}
+                  <Image
+                    src={item.image}
+                    alt=""
+                    aria-hidden="true"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover scale-110 blur-xl opacity-45 brightness-75 pointer-events-none"
+                  />
                   <Image
                     src={item.image}
                     alt={`${item.title} campaign photo`}
                     fill
                     priority={idx === 0}
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="relative z-10 object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                   <span className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-[#281018]/75 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                     <Maximize2 className="w-3.5 h-3.5" />
