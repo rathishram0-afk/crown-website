@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import Link from "next/link";
+import Image from "next/image";
 import gsap from "gsap";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
@@ -42,11 +42,17 @@ export function HeroSection() {
 
   return (
     <section
-      className="relative w-full overflow-hidden min-h-[100svh] flex items-center text-white bg-no-repeat bg-cover bg-[72%_center] md:bg-center"
-      style={{
-        backgroundImage: "url('/images/hero/crownedia-hero-background.png')",
-      }}
+      className="relative w-full overflow-hidden min-h-[100svh] flex items-center text-white bg-[#281018]"
     >
+      <Image
+        src="/images/hero/crownedia-hero-background.png"
+        alt=""
+        aria-hidden="true"
+        fill
+        priority
+        sizes="(max-width: 767px) 180vw, 100vw"
+        className="object-cover object-[72%_center] md:object-center"
+      />
       {/* Left-to-Right Burgundy Glass Overlay (keeps right-side billboard unobstructed) */}
       <div
         aria-hidden="true"

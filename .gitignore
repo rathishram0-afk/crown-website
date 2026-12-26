@@ -9,6 +9,9 @@ out/
 build/
 dist/
 
+# resized images (npm run build)
+public/_img/
+
 # env files
 .env
 .env.*

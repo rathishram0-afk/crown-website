@@ -43,7 +43,7 @@ export default function ServicesPage() {
       className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 py-14 space-y-12"
     >
       <SectionHeading
-        eyebrow="7 Official Advertising Services"
+        eyebrow="All Advertising Services"
         title="Advertising"
         accent="services."
         subtitle="Explore CROWNEDIA's complete outdoor advertising catalogue across Chennai."

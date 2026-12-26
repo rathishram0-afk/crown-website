@@ -73,3 +73,34 @@ Re-checked on a production build (`next start`), mobile Lighthouse 12.
 | Write `internal_notes`; read `enquiries` or `profiles` | Permission denied |
 
 Still to do: apply it to the real Supabase project once it is connected (item 3).
+
+---
+
+## 6. Status Update — 2026-12-26
+Checked on a production build (`npm run build`, static export) in desktop Chrome at 390 px and 1366 px. No failed requests, page errors or horizontal overflow on the 8 pages measured. Not tested on a physical phone; Lighthouse was not re-run.
+
+**Data downloaded per page, scrolled to the bottom (gzip on)**
+
+| Page | Mobile before | Mobile after | Laptop before | Laptop after |
+|---|---|---|---|---|
+| `/` | 6790 KB | 2106 KB | 7559 KB | 2602 KB |
+| `/locations` | 4891 KB | 980 KB | 4853 KB | 750 KB |
+| `/portfolio` | 2299 KB | 1420 KB | 2299 KB | 1050 KB |
+| `/services` | 2048 KB | 1096 KB | 2048 KB | 851 KB |
+| `/clients` | 2237 KB | 907 KB | 2237 KB | 937 KB |
+
+| Client request | Status |
+|---|---|
+| 1. Email `crownediaa@gmail.com` | Done |
+| 2. Mobile layout | Done |
+| 3. Map of all sites | Done (18 sites, plus a swipeable list on phones) |
+| 4. Remove "7 advertising services" wording | Done |
+| 5. 25+ years | Done |
+| 6. Alternate hoarding photos by touch | Done; `chengalpattu-bridge-thiruporur` has only one photo |
+| 7. Portfolio video shape | Done (9:16) |
+| 8. Smaller crown logo | Done |
+| 9. Portfolio space and photo layout | Done |
+
+**Admin (replaces the 2026-12-23 note):** a static export cannot run middleware, so Basic Auth was removed. `/admin` is now `page.dev.tsx`: available in `npm run dev` only and absent from production builds.
+
+**Open:** set `metadataBase` to the live domain (social previews currently use `localhost:3000`); Supabase keys (section 4, item 3).

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const STATS = [
   { icon: Users, value: "23+", label: "Trusted Clients" },
-  { icon: Layers, value: "7", label: "Advertising Formats" },
+  { icon: Layers, value: "All", label: "Advertising Services" },
   { icon: MapPin, value: "18+", label: "Prime Locations" },
   { icon: CalendarCheck, value: "100+", label: "Campaigns Executed" },
 ];

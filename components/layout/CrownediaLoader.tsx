@@ -39,7 +39,14 @@ function CrownediaLoaderVideo() {
     setPhase("playing");
     // Safety fallback only if network/decoder fails so homepage is never blocked forever
     const fallback = setTimeout(finishIntro, 15000);
-    return () => clearTimeout(fallback);
+    // On slow connections, skip the intro rather than hold visitors on a black screen
+    const stalled = setTimeout(() => {
+      if (!videoRef.current?.currentTime) finishIntro();
+    }, 4000);
+    return () => {
+      clearTimeout(fallback);
+      clearTimeout(stalled);
+    };
   }, []);
 
   if (phase === "done") return null;
@@ -56,7 +63,7 @@ function CrownediaLoaderVideo() {
       {phase !== "checking" && (
         <video
           ref={videoRef}
-          src="/videos/board%20crown.mp4"
+          src="/videos/intro.mp4"
           autoPlay
           muted
           playsInline

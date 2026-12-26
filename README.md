@@ -14,7 +14,7 @@ Open [http://localhost:3006](http://localhost:3006).
 ## Scripts
 
 - `npm run dev` — start development server on port `3006`
-- `npm run build` — production build
+- `npm run build` — production build into `out/`. First creates resized copies of every photo in `public/images` (`scripts/optimize-images.mjs`), so always use this instead of `next build`
 - `npx tsc --noEmit` — TypeScript type check
 
 ## Documentation

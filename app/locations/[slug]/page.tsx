@@ -131,7 +131,7 @@ export default async function LocationDetailPage({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Photos: swipeable strip on mobile, hero + thumbnails on desktop (CSS only, no JS) */}
           <section aria-label="Site photos" className="lg:col-span-7 min-w-0">
-            <ul className="-mx-4 px-4 sm:mx-0 sm:px-0 flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-4 sm:scroll-px-0 lg:grid lg:grid-cols-3 lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <ul data-gallery className="-mx-4 px-4 sm:mx-0 sm:px-0 flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-4 sm:scroll-px-0 lg:grid lg:grid-cols-3 lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {location.photos.map((src, idx) => (
                 <li
                   key={src}

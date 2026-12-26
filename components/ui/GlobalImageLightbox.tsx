@@ -1,14 +1,35 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { X, ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  X,
+  ZoomIn,
+  ZoomOut,
+  RotateCcw,
+} from "lucide-react";
+import { originalImage } from "@/lib/image-loader";
 
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 4;
+const SWIPE_PX = 50;
+
+interface LightboxImage {
+  src: string;
+  alt: string;
+}
+
+/** Opens the viewer on `images[index]`; visitors can move through the rest. */
+export function openLightbox(images: LightboxImage[], index = 0) {
+  window.dispatchEvent(
+    new CustomEvent("crownedia:lightbox", { detail: { images, index } })
+  );
+}
 
 export function GlobalImageLightbox() {
-  const [src, setSrc] = useState<string | null>(null);
-  const [alt, setAlt] = useState<string>("");
+  const [images, setImages] = useState<LightboxImage[]>([]);
+  const [index, setIndex] = useState(0);
   const [scale, setScale] = useState(1);
   const [pos, setPos] = useState({ x: 0, y: 0 });
 
@@ -16,6 +37,12 @@ export function GlobalImageLightbox() {
   const dragStartRef = useRef({ x: 0, y: 0 });
   const pinchDistRef = useRef<number | null>(null);
   const lastTapRef = useRef(0);
+  const swipeStartRef = useRef<number | null>(null);
+
+  const current = images[index];
+  const src = current?.src ?? null;
+  const alt = current?.alt ?? "";
+  const count = images.length;
 
   const resetView = useCallback(() => {
     setScale(1);
@@ -23,8 +50,30 @@ export function GlobalImageLightbox() {
   }, []);
 
   const close = useCallback(() => {
-    setSrc(null);
+    setImages([]);
     resetView();
+  }, [resetView]);
+
+  const step = useCallback(
+    (by: number) => {
+      if (count < 2) return;
+      setIndex((i) => (i + by + count) % count);
+      resetView();
+    },
+    [count, resetView]
+  );
+
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const { images, index } = (
+        e as CustomEvent<{ images: LightboxImage[]; index: number }>
+      ).detail;
+      setImages(images);
+      setIndex(index);
+      resetView();
+    };
+    window.addEventListener("crownedia:lightbox", onOpen);
+    return () => window.removeEventListener("crownedia:lightbox", onOpen);
   }, [resetView]);
 
   const clampScale = (s: number) => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, s));
@@ -60,14 +109,23 @@ export function GlobalImageLightbox() {
 
       e.preventDefault();
       e.stopPropagation();
-      setSrc(s);
-      setAlt(img.alt || "CROWNEDIA image preview");
-      resetView();
+      // Photos inside [data-gallery] open together so visitors can swipe between them
+      const gallery = img.closest("[data-gallery]");
+      const group = gallery
+        ? Array.from(gallery.querySelectorAll<HTMLImageElement>("img"))
+        : [img];
+      openLightbox(
+        group.map((el) => ({
+          src: originalImage(el.currentSrc || el.src),
+          alt: el.alt || "CROWNEDIA image preview",
+        })),
+        group.indexOf(img)
+      );
     };
 
     document.addEventListener("click", onDocClick);
     return () => document.removeEventListener("click", onDocClick);
-  }, [resetView]);
+  }, []);
 
   // Lock background scroll & handle Escape key while open
   useEffect(() => {
@@ -77,13 +135,15 @@ export function GlobalImageLightbox() {
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") step(1);
     };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKey);
     };
-  }, [src, close]);
+  }, [src, close, step]);
 
   if (!src) return null;
 
@@ -117,7 +177,7 @@ export function GlobalImageLightbox() {
           type="button"
           onClick={() => zoomBy(-0.5)}
           aria-label="Zoom out"
-          className="p-1.5 rounded-full text-white hover:text-[#D6B46E] transition-colors cursor-pointer"
+          className="p-2.5 sm:p-1.5 rounded-full text-white hover:text-[#D6B46E] transition-colors cursor-pointer"
         >
           <ZoomOut className="w-4 h-4" />
         </button>
@@ -128,7 +188,7 @@ export function GlobalImageLightbox() {
           type="button"
           onClick={() => zoomBy(0.5)}
           aria-label="Zoom in"
-          className="p-1.5 rounded-full text-white hover:text-[#D6B46E] transition-colors cursor-pointer"
+          className="p-2.5 sm:p-1.5 rounded-full text-white hover:text-[#D6B46E] transition-colors cursor-pointer"
         >
           <ZoomIn className="w-4 h-4" />
         </button>
@@ -136,7 +196,7 @@ export function GlobalImageLightbox() {
           type="button"
           onClick={resetView}
           aria-label="Reset zoom"
-          className="p-1.5 rounded-full text-white hover:text-[#D6B46E] transition-colors cursor-pointer"
+          className="p-2.5 sm:p-1.5 rounded-full text-white hover:text-[#D6B46E] transition-colors cursor-pointer"
         >
           <RotateCcw className="w-4 h-4" />
         </button>
@@ -145,11 +205,39 @@ export function GlobalImageLightbox() {
           type="button"
           onClick={close}
           aria-label="Close image viewer"
-          className="p-1.5 rounded-full text-white hover:text-[#D6B46E] transition-colors cursor-pointer"
+          className="p-2.5 sm:p-1.5 rounded-full text-white hover:text-[#D6B46E] transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
       </div>
+
+      {count > 1 && (
+        <>
+          {[-1, 1].map((by) => (
+            <button
+              key={by}
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                step(by);
+              }}
+              aria-label={by < 0 ? "Previous image" : "Next image"}
+              className={`fixed top-1/2 -translate-y-1/2 z-[10001] w-11 h-11 rounded-full bg-[#281018]/80 border border-[#D6B46E]/35 text-white flex items-center justify-center hover:text-[#D6B46E] cursor-pointer ${
+                by < 0 ? "left-3 sm:left-6" : "right-3 sm:right-6"
+              }`}
+            >
+              {by < 0 ? (
+                <ChevronLeft className="w-5 h-5" />
+              ) : (
+                <ChevronRight className="w-5 h-5" />
+              )}
+            </button>
+          ))}
+          <span className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[10001] px-3 py-1 rounded-full bg-[#281018]/90 border border-[#D6B46E]/35 text-white text-xs font-bold tabular-nums">
+            {index + 1} / {count}
+          </span>
+        </>
+      )}
 
       {/* Zoomable & Pannable Image */}
       <img
@@ -169,6 +257,8 @@ export function GlobalImageLightbox() {
           lastTapRef.current = now;
         }}
         onPointerDown={(e) => {
+          // A second finger means pinch, not swipe
+          swipeStartRef.current = scale <= 1 && e.isPrimary ? e.clientX : null;
           if (scale <= 1) return;
           draggingRef.current = true;
           dragStartRef.current = { x: e.clientX - pos.x, y: e.clientY - pos.y };
@@ -180,8 +270,12 @@ export function GlobalImageLightbox() {
             y: e.clientY - dragStartRef.current.y,
           });
         }}
-        onPointerUp={() => {
+        onPointerUp={(e) => {
           draggingRef.current = false;
+          if (swipeStartRef.current === null) return;
+          const dx = e.clientX - swipeStartRef.current;
+          swipeStartRef.current = null;
+          if (Math.abs(dx) > SWIPE_PX) step(dx < 0 ? 1 : -1);
         }}
         onTouchMove={(e) => {
           if (e.touches.length === 2) {

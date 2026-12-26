@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import { MapPin, Search, RotateCcw, Layers, Camera, Map as MapIcon } from "lucide-react";
 import {
@@ -10,7 +10,6 @@ import {
 } from "@/lib/data/locations";
 import { LeafletLocationsMap } from "@/components/maps/LeafletLocationsMap";
 import { LocationDetailPanel } from "@/components/locations/LocationDetailPanel";
-import { preloadImage } from "@/lib/utils/preloadImage";
 import { getLocationDisplay } from "@/lib/utils/locationDisplay";
 
 const TOTAL_PHOTOS = CONFIRMED_LOCATIONS.reduce(
@@ -25,13 +24,6 @@ export default function LocationsPage() {
     CONFIRMED_LOCATIONS[0].id
   );
   const [focusTrigger, setFocusTrigger] = useState(0);
-
-  // Preload first image of every confirmed location in background
-  useEffect(() => {
-    CONFIRMED_LOCATIONS.forEach((loc) => {
-      if (loc.photos[0]) preloadImage(loc.photos[0]);
-    });
-  }, []);
 
   const filteredLocations = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -108,11 +100,11 @@ export default function LocationsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search location, area or landmark..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white/10 border border-[#D6B46E]/30 text-sm text-white placeholder:text-white/55 focus:outline-none focus:border-[#D6B46E]"
+            className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white/10 border border-[#D6B46E]/30 text-base text-white placeholder:text-white/55 focus:outline-none focus:border-[#D6B46E]"
           />
         </div>
 
-        <div className="flex gap-2 overflow-x-auto pb-1">
+        <div className="-mx-4 px-4 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {LOCATION_FILTER_AREAS.map((area) => {
             const active = area === areaFilter;
             const label =
@@ -124,7 +116,7 @@ export default function LocationsPage() {
                 key={area}
                 type="button"
                 onClick={() => setAreaFilter(area)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition-colors cursor-pointer ${
+                className={`px-4 py-2.5 rounded-full text-xs font-bold whitespace-nowrap border transition-colors cursor-pointer ${
                   active
                     ? "bg-[#D6B46E] text-[#241A1E] border-[#D6B46E]"
                     : "bg-white/10 text-white/90 border-white/20"
@@ -292,7 +284,6 @@ export default function LocationsPage() {
           {selectedLocation ? (
             <LocationDetailPanel
               location={selectedLocation}
-              onClose={() => {}}
               onFocusMap={() => setFocusTrigger((n) => n + 1)}
             />
           ) : (
@@ -316,6 +307,44 @@ export default function LocationsPage() {
 
       {/* MOBILE STACKED LAYOUT (Reference 1) */}
       <div className="lg:hidden space-y-0">
+        {/* Swipeable site list: pins overlap on a phone-sized map, so sites need another way in */}
+        <div className="flex gap-2.5 overflow-x-auto snap-x scroll-px-3 px-3 pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {filteredLocations.map((loc) => {
+            const disp = getLocationDisplay(loc);
+            const isSelected = loc.id === selectedLocation?.id;
+            return (
+              <button
+                key={loc.id}
+                type="button"
+                onClick={() => handleSelect(loc)}
+                aria-pressed={isSelected}
+                className={`w-[232px] shrink-0 snap-start text-left p-2 rounded-2xl border flex gap-2.5 items-center ${
+                  isSelected
+                    ? "bg-white border-[#541C2D] ring-2 ring-[#D6B46E]/50"
+                    : "bg-white/80 border-[#B9955B]/25"
+                }`}
+              >
+                <span className="relative w-14 h-14 rounded-xl overflow-hidden shrink-0 bg-[#281018]">
+                  <Image
+                    src={loc.photos[0]}
+                    alt=""
+                    fill
+                    sizes="64px"
+                    className="object-cover"
+                  />
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-bold text-xs text-[#241A1E] leading-tight line-clamp-2">
+                    {disp.title}
+                  </span>
+                  <span className="block text-[11px] text-[#6E4E56] truncate mt-0.5">
+                    {disp.subtitle}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
         <div className="px-3 pt-3">
           <LeafletLocationsMap
             locations={filteredLocations}
@@ -332,7 +361,6 @@ export default function LocationsPage() {
             <div className="w-10 h-1 rounded-full bg-[#B9955B]/50 mx-auto mb-3" />
             <LocationDetailPanel
               location={selectedLocation}
-              onClose={() => {}}
               onFocusMap={() => setFocusTrigger((n) => n + 1)}
             />
           </div>

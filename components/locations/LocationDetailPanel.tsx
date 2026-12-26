@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  X,
   MapPin,
   ChevronLeft,
   ChevronRight,
@@ -17,38 +16,38 @@ import {
 } from "lucide-react";
 import { InventoryLocation } from "@/lib/data/locations";
 import { preloadImage } from "@/lib/utils/preloadImage";
+import { openLightbox } from "@/components/ui/GlobalImageLightbox";
 import {
   getLocationDisplay,
   getLocationQuoteHref,
 } from "@/lib/utils/locationDisplay";
 
+const PHOTO_SIZES = "(max-width: 1023px) 100vw, 40vw";
+
 interface LocationDetailPanelProps {
   location: InventoryLocation;
-  onClose: () => void;
   onFocusMap: () => void;
 }
 
 export function LocationDetailPanel({
   location,
-  onClose,
   onFocusMap,
 }: LocationDetailPanelProps) {
   const [photoIndex, setPhotoIndex] = useState(0);
   const [imgLoadedMap, setImgLoadedMap] = useState<Record<string, boolean>>({});
   const [imgErrorMap, setImgErrorMap] = useState<Record<string, boolean>>({});
-  const [lightboxOpen, setLightboxOpen] = useState(false);
   const touchStartX = React.useRef<number | null>(null);
 
   useEffect(() => {
     setPhotoIndex(0);
-    setLightboxOpen(false);
-    // Preload all photos of the selected location immediately
-    location.photos.forEach((p) => preloadImage(p));
+    // Preload all photos of the selected location so swiping is instant
+    location.photos.forEach((p) => preloadImage(p, PHOTO_SIZES));
   }, [location.id, location.photos]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && lightboxOpen) setLightboxOpen(false);
+      // While the full-screen viewer is open, it handles the arrow keys itself
+      if (document.querySelector("[aria-modal=true]")) return;
       if (location.photos.length > 1) {
         if (e.key === "ArrowLeft")
           setPhotoIndex(
@@ -60,7 +59,7 @@ export function LocationDetailPanel({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [lightboxOpen, location.photos.length]);
+  }, [location.photos.length]);
 
   const photos = location.photos;
   const hasMultiple = photos.length > 1;
@@ -72,6 +71,14 @@ export function LocationDetailPanel({
   const prevPhoto = () =>
     setPhotoIndex((i) => (i - 1 + photos.length) % photos.length);
   const nextPhoto = () => setPhotoIndex((i) => (i + 1) % photos.length);
+  const expandPhoto = () =>
+    openLightbox(
+      photos.map((src, i) => ({
+        src,
+        alt: `${getLocationDisplay(location).title} photo ${i + 1}`,
+      })),
+      photoIndex
+    );
 
   return (
     <>
@@ -81,18 +88,11 @@ export function LocationDetailPanel({
           <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#D6B46E] truncate">
             {location.area}
           </span>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close location details"
-            className="p-1.5 rounded-full hover:bg-white/15 transition-colors cursor-pointer"
-          >
-            <X className="w-4 h-4" />
-          </button>
         </div>
 
         {/* Photo / Gallery */}
         <div
+          data-no-lightbox
           className="relative aspect-[16/10] w-full bg-[#281018] overflow-hidden"
           onTouchStart={(e) => {
             touchStartX.current = e.touches[0]?.clientX ?? null;
@@ -122,14 +122,14 @@ export function LocationDetailPanel({
                 alt={`${getLocationDisplay(location).title} photo ${photoIndex + 1}`}
                 fill
                 priority
-                sizes="(max-width: 1024px) 100vw, 420px"
+                sizes={PHOTO_SIZES}
                 onLoad={() =>
                   setImgLoadedMap((prev) => ({ ...prev, [currentSrc]: true }))
                 }
                 onError={() =>
                   setImgErrorMap((prev) => ({ ...prev, [currentSrc]: true }))
                 }
-                onClick={() => setLightboxOpen(true)}
+                onClick={expandPhoto}
                 className="object-cover cursor-zoom-in transition-opacity duration-200"
               />
               {outlinePoints && (
@@ -173,7 +173,7 @@ export function LocationDetailPanel({
                 type="button"
                 onClick={prevPhoto}
                 aria-label="Previous photo"
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#281018]/75 text-white flex items-center justify-center hover:bg-[#541C2D] cursor-pointer"
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 lg:w-8 lg:h-8 rounded-full bg-[#281018]/75 text-white flex items-center justify-center hover:bg-[#541C2D] cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -181,7 +181,7 @@ export function LocationDetailPanel({
                 type="button"
                 onClick={nextPhoto}
                 aria-label="Next photo"
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#281018]/75 text-white flex items-center justify-center hover:bg-[#541C2D] cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 lg:w-8 lg:h-8 rounded-full bg-[#281018]/75 text-white flex items-center justify-center hover:bg-[#541C2D] cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -194,9 +194,9 @@ export function LocationDetailPanel({
           {!isError && currentSrc && (
             <button
               type="button"
-              onClick={() => setLightboxOpen(true)}
+              onClick={expandPhoto}
               aria-label="Expand photo"
-              className="absolute bottom-3 right-3 p-2 rounded-full bg-[#281018]/75 text-white hover:bg-[#541C2D] cursor-pointer"
+              className="absolute bottom-3 right-3 p-3 lg:p-2 rounded-full bg-[#281018]/75 text-white hover:bg-[#541C2D] cursor-pointer"
             >
               <Maximize2 className="w-3.5 h-3.5" />
             </button>
@@ -400,32 +400,6 @@ export function LocationDetailPanel({
           </div>
         </div>
       </div>
-
-      {/* Lightbox */}
-      {lightboxOpen && !isError && currentSrc && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-[9999] bg-black/90 flex items-center justify-center p-4"
-        >
-          <button
-            type="button"
-            onClick={() => setLightboxOpen(false)}
-            aria-label="Close lightbox"
-            className="absolute top-5 right-5 p-2.5 rounded-full bg-white/15 text-white hover:bg-white/25 cursor-pointer"
-          >
-            <X className="w-6 h-6" />
-          </button>
-          <div className="relative w-full max-w-4xl aspect-[16/10]">
-            <Image
-              src={currentSrc}
-              alt={`${getLocationDisplay(location).title} full view`}
-              fill
-              className="object-contain"
-            />
-          </div>
-        </div>
-      )}
     </>
   );
 }

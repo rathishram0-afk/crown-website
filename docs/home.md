@@ -14,7 +14,7 @@
    - Eyebrow `OUR CLIENTS`, heading `Brands That Trust CROWNEDIA`.
    - Infinite GPU-composited **left-to-right** CSS marquee (`animate-marquee-ltr`, pause-on-hover, `prefers-reduced-motion` support) displaying all **23** original logos from `lib/data/clients.ts` (`aria-hidden="true"` on the cloned loop half).
 4. **StatsAndLocations** (`components/home/StatsAndLocations.tsx`)
-   - Stats strip (`18 Prime Sites Across Chennai`, `7 Advertising Formats`, `10+ Years in Outdoor Media`, `24/7 Brand Visibility`).
+   - Stats strip (`18 Prime Sites Across Chennai`, `All Advertising Services`, `25+ Years of Experience`, `24/7 Brand Visibility`).
    - 4-column featured **Outdoor Advertising Solutions** service cards (`View All Services` → `/services`).
    - Interactive area-filtered **Find a hoarding near you.** grid of all 18 confirmed sites; each card links to its own detail page (`/locations/[slug]`).
 5. **ProcessAndCta** (`components/home/ProcessAndCta.tsx`)

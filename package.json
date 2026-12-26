@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3006",
+    "prebuild": "node scripts/optimize-images.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
@@ -23,6 +24,7 @@
     "react-dom": "^19.0.0",
     "react-hook-form": "^7.53.2",
     "react-leaflet": "^5.0.0",
+    "sharp": "^0.35.6",
     "tailwind-merge": "^2.5.5",
     "zod": "^4.6.7"
   },

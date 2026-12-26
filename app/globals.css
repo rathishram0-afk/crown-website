@@ -173,6 +173,16 @@ body {
   animation: cr-mq 36s linear infinite;
 }
 
+/* Matches the 5s slide timer in FormatShowcase */
+.animate-format-progress {
+  animation: cr-fill 5s linear both;
+}
+
+@keyframes cr-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 .animate-word {
   animation: cr-word 2.6s ease both;
 }

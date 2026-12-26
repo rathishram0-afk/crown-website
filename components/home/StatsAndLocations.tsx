@@ -10,15 +10,19 @@ import { getLocationDisplay } from "@/lib/utils/locationDisplay";
 
 const STATS = [
   { v: "18", l: "Prime Sites Across Chennai" },
-  { v: "7", l: "Advertising Formats" },
+  { v: "All", l: "Advertising Services" },
   { v: "25+", l: "Years of Experience" },
   { v: "24/7", l: "Brand Visibility" },
 ];
+
+/** Phones show this many site cards until "Show all" is tapped. */
+const MOBILE_SITES = 6;
 
 const AREAS = ["All", ...LOCATION_FILTER_AREAS.filter((a) => a !== "All Locations")];
 
 export function StatsAndLocations() {
   const [area, setArea] = useState("All");
+  const [showAll, setShowAll] = useState(false);
 
   const featuredServices = DEMO_SERVICES.slice(0, 4);
   const filteredSites = CONFIRMED_LOCATIONS.filter(
@@ -124,7 +128,7 @@ export function StatsAndLocations() {
         </div>
 
         {/* Area Filter Pills */}
-        <div className="flex gap-2 flex-wrap">
+        <div className="-mx-5 px-5 sm:mx-0 sm:px-0 flex gap-2 overflow-x-auto sm:flex-wrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {AREAS.map((a) => {
             const active = a === area;
             return (
@@ -132,7 +136,7 @@ export function StatsAndLocations() {
                 key={a}
                 type="button"
                 onClick={() => setArea(a)}
-                className={`text-sm font-bold px-5 py-2.5 min-h-[38px] rounded-full border cursor-pointer transition-colors ${
+                className={`shrink-0 whitespace-nowrap text-sm font-bold px-5 py-2.5 min-h-[38px] rounded-full border cursor-pointer transition-colors ${
                   active
                     ? "bg-[#541C2D] text-white border-[#541C2D]"
                     : "bg-white/70 text-[#241A1E] border-[#B9955B]/35 hover:border-[#541C2D]"
@@ -146,11 +150,13 @@ export function StatsAndLocations() {
 
         {/* Location Cards */}
         <div className="home-loc-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredSites.map((s) => (
+          {filteredSites.map((s, i) => (
             <Link
               key={s.id}
               href={`/locations/${s.slug}`}
-              className="home-loc-card glass-card rounded-2xl overflow-hidden flex flex-col hover:-translate-y-1.5 transition-all duration-200 group"
+              className={`home-loc-card glass-card rounded-2xl overflow-hidden flex-col ${
+                i >= MOBILE_SITES && !showAll ? "hidden md:flex" : "flex"
+              } hover:-translate-y-1.5 transition-all duration-200 group`}
             >
               <div className="relative h-48 w-full bg-[#281018]">
                 <Image
@@ -178,6 +184,15 @@ export function StatsAndLocations() {
             </Link>
           ))}
         </div>
+        {filteredSites.length > MOBILE_SITES && !showAll && (
+          <button
+            type="button"
+            onClick={() => setShowAll(true)}
+            className="md:hidden self-center px-7 py-3 rounded-full border border-[#541C2D]/30 text-[#541C2D] font-bold text-sm"
+          >
+            Show all {filteredSites.length} sites
+          </button>
+        )}
       </section>
     </div>
   );

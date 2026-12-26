@@ -11,9 +11,9 @@
 6. `florence-billboard.webp` — Florence Billboard
 7. `florence-outdoor.webp` — Florence Outdoor
 
-Click any card to open the full-screen lightbox modal.
+Click any card to open the shared full-screen viewer (swipe, arrows, zoom).
 
 ## Installation in Action Video
-- **Source:** `/videos/outdoor-bill.webm` (immediately below the portfolio grid).
+- **Source:** `/videos/installation.mp4` (immediately below the portfolio grid).
 - **Behavior:** No autoplay (`preload="metadata"`), poster preview `/images/portfolio/tvs-emerald.webp`, click-to-play with native controls, mute/unmute, and fullscreen support.
 - **Badge:** `Behind the Scenes`

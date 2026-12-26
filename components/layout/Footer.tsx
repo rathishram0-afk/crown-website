@@ -51,10 +51,12 @@ export function Footer() {
           <h2 className="font-display font-bold text-xs uppercase tracking-[0.14em] text-[#7A5C2E] mb-4">
             Enquiries
           </h2>
-          <ul className="space-y-2.5 text-sm text-[#6E4E56]">
-            <li><Link href="/quote" className="hover:text-[#7A5C2E]">Get a Campaign Quote</Link></li>
-            <li><Link href="/contact" className="hover:text-[#7A5C2E]">Contact Us</Link></li>
-            <li><Link href="/admin" className="hover:text-[#7A5C2E]">Admin Dashboard</Link></li>
+          <ul className="space-y-1 text-sm text-[#6E4E56]">
+            <li><Link href="/quote" className="inline-block py-1.5 hover:text-[#7A5C2E]">Get a Campaign Quote</Link></li>
+            <li><Link href="/contact" className="inline-block py-1.5 hover:text-[#7A5C2E]">Contact Us</Link></li>
+            {process.env.NODE_ENV === "development" && (
+              <li><Link href="/admin" className="inline-block py-1.5 hover:text-[#7A5C2E]">Admin Dashboard</Link></li>
+            )}
           </ul>
         </div>
 
@@ -70,13 +72,13 @@ export function Footer() {
           )}
           <p className="flex items-center gap-2.5">
             <Phone className="w-4 h-4 text-[#7A5C2E] shrink-0" />
-            <a href={SITE_CONTACT.telHref} className="hover:text-[#7A5C2E]">
+            <a href={SITE_CONTACT.telHref} className="py-1.5 hover:text-[#7A5C2E]">
               {SITE_CONTACT.primaryPhone}
             </a>
           </p>
           <p className="flex items-center gap-2.5">
             <Mail className="w-4 h-4 text-[#7A5C2E] shrink-0" />
-            <a href={`mailto:${SITE_CONTACT.primaryEmail}`} className="hover:text-[#7A5C2E]">
+            <a href={`mailto:${SITE_CONTACT.primaryEmail}`} className="py-1.5 hover:text-[#7A5C2E]">
               {SITE_CONTACT.primaryEmail}
             </a>
           </p>

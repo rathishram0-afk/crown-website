@@ -99,7 +99,18 @@ export function CrownediaStarfield({
       });
     };
 
-    const draw = () => {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    let last = 0;
+
+    const draw = (now = 0) => {
+      if (!reduceMotion) rafId = requestAnimationFrame(draw);
+      // About 30fps is plenty for slow drift and halves the work on phones and laptops
+      if (now && now - last < 30) return;
+      // Speeds are per 60fps frame; scale so drift looks the same at any refresh rate
+      const frames = last ? Math.min((now - last) / 16.7, 4) : 1;
+      last = now;
       ctx.clearRect(0, 0, width, height);
       for (const s of stars) {
         ctx.globalAlpha = s.alpha;
@@ -114,8 +125,8 @@ export function CrownediaStarfield({
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
 
-        s.y -= s.vy;
-        s.x += s.vx;
+        s.y -= s.vy * frames;
+        s.x += s.vx * frames;
         if (s.y < -4) {
           s.y = height + 4;
           s.x = Math.random() * width;
@@ -125,15 +136,17 @@ export function CrownediaStarfield({
       }
       ctx.shadowBlur = 0;
       ctx.globalAlpha = 1;
-
-      rafId = requestAnimationFrame(draw);
     };
 
     initStars();
     draw();
 
-    const ro = new ResizeObserver(() => {
+    const ro = new ResizeObserver(([entry]) => {
+      // Phones resize the page when the address bar hides; don't reshuffle stars for that
+      const { width: w, height: h } = entry.contentRect;
+      if (Math.abs(w - width) < 2 && Math.abs(h - height) < 150) return;
       initStars();
+      if (reduceMotion) draw();
     });
     ro.observe(canvas);
 

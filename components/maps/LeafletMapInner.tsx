@@ -25,7 +25,7 @@ function createPinIcon(isSelected: boolean) {
   const w = isSelected ? 40 : 34;
   const h = isSelected ? 52 : 45;
   return L.icon({
-    iconUrl: "/images/location/crown-map-pin.png?v=2",
+    iconUrl: "/images/location/crown-map-pin-small.webp",
     iconSize: [w, h],
     iconAnchor: [w / 2, h],
     tooltipAnchor: [0, -h + 4],

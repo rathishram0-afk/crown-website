@@ -72,20 +72,14 @@ const FEATURED_FORMATS = [
 
 export function FormatShowcase() {
   const [fmt, setFmt] = useState(0);
-  const [fp, setFp] = useState(0);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setFp((prev) => {
-        if (prev >= 1) {
-          setFmt((f) => (f + 1) % FEATURED_FORMATS.length);
-          return 0;
-        }
-        return prev + 0.02;
-      });
-    }, 100);
-    return () => clearInterval(timer);
-  }, []);
+    const timer = setTimeout(
+      () => setFmt((f) => (f + 1) % FEATURED_FORMATS.length),
+      5000
+    );
+    return () => clearTimeout(timer);
+  }, [fmt]);
 
   const cur = FEATURED_FORMATS[fmt];
   const marqueeList = [
@@ -98,7 +92,7 @@ export function FormatShowcase() {
   return (
     <>
       {/* Tilted Gold Marquee */}
-      <div className="overflow-x-hidden">
+      <div className="overflow-x-clip">
         <div className="bg-gradient-to-r from-[#B9955B] via-[#D6B46E] to-[#B9955B] text-[#241A1E] py-5 -rotate-[1.5deg] -mx-5 overflow-hidden shadow-sm">
         <div className="flex w-max whitespace-nowrap animate-marquee">
           {marqueeList.map((w, i) => (
@@ -150,14 +144,8 @@ export function FormatShowcase() {
                 <button
                   key={f.n}
                   type="button"
-                  onClick={() => {
-                    setFmt(i);
-                    setFp(0);
-                  }}
-                  onMouseEnter={() => {
-                    setFmt(i);
-                    setFp(0);
-                  }}
+                  onClick={() => setFmt(i)}
+                  onMouseEnter={() => setFmt(i)}
                   className={`relative overflow-hidden text-left cursor-pointer grid grid-cols-[56px_1fr_auto] gap-4 items-center p-5 sm:p-6 rounded-[22px] glass-card transition-all duration-300 ${
                     on ? "bg-white/80 translate-x-2" : "bg-white/40"
                   }`}
@@ -182,10 +170,9 @@ export function FormatShowcase() {
                       on ? "translate-x-1" : ""
                     }`}
                   />
-                  <span
-                    className="absolute left-0 bottom-0 h-[3px] bg-gradient-to-r from-[#B9955B] to-[#D6B46E] transition-all duration-100"
-                    style={{ width: on ? `${Math.round(fp * 100)}%` : "0%" }}
-                  />
+                  {on && (
+                    <span className="absolute left-0 bottom-0 h-[3px] w-full origin-left bg-gradient-to-r from-[#B9955B] to-[#D6B46E] animate-format-progress" />
+                  )}
                 </button>
               );
             })}
